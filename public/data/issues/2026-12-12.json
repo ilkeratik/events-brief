@@ -1,7 +1,7 @@
 {
   "date": "2026-12-12",
   "edition": 1,
-  "generatedAt": "2026-12-12T22:43:05.625Z",
+  "generatedAt": "2026-12-12T22:57:11.807Z",
   "leadId": "por-f1b1d9a08d",
   "cities": [
     "porto",
@@ -80,16 +80,15 @@
     },
     {
       "id": "google-events",
-      "name": "Google Events",
-      "kind": "keyed",
+      "name": "Google Search Events",
+      "kind": "open",
       "cities": [
         "porto",
         "lisbon"
       ],
-      "status": "skipped_no_key",
-      "count": 0,
-      "envVar": "SERPAPI_KEY",
-      "note": "Set SERPAPI_KEY to enable live Google Events aggregation"
+      "status": "ok",
+      "count": 15,
+      "note": "Daily Google Search sweep (15 events)"
     },
     {
       "id": "instagram",
@@ -214,6 +213,21 @@
       "manual": false,
       "endAt": "2026-12-13T20:00:00.000Z",
       "image": "https://cdn.viralagenda.com/images/events/d6000086e0afcd2733f6702c646193ca-large.png"
+    },
+    {
+      "id": "por-271d84586e",
+      "city": "porto",
+      "category": "electronic",
+      "title": "Elétrico No Porto Art Square",
+      "summary": "Afternoon-to-night electronic music session at Porto Art Square listed on Shotgun.",
+      "venue": "Porto Art Square",
+      "startAt": "2026-12-12T16:00:00.000Z",
+      "source": "Google Search · Shotgun",
+      "sourceId": "google-events",
+      "url": "https://shotgun.live/en/cities/porto",
+      "featured": false,
+      "manual": false,
+      "price": "€15.00"
     },
     {
       "id": "por-e092be4014",
@@ -598,6 +612,22 @@
       "image": "https://cdn.viralagenda.com/images/events/25a1c7a76e22ba7a49637070c158161c-md.png"
     },
     {
+      "id": "por-8f1ae25e9e",
+      "city": "porto",
+      "category": "concerts",
+      "title": "Corre: Tasha e Tracie (Live)",
+      "summary": "Brazilian rap, grime, and funk duo Tasha e Tracie live at Mouco in Porto.",
+      "venue": "Mouco",
+      "startAt": "2026-12-12T21:00:00.000Z",
+      "source": "Google Search · Shotgun",
+      "sourceId": "google-events",
+      "url": "https://shotgun.live/en/cities/porto",
+      "featured": false,
+      "manual": false,
+      "neighborhood": "Bonfim",
+      "price": "€17.00"
+    },
+    {
       "id": "por-d5f6552faa",
       "city": "porto",
       "category": "arts",
@@ -838,6 +868,37 @@
       "image": "https://cdn.viralagenda.com/images/events/ext/1897874-0a8be4d316888a79fb98bfc21c15a14a.jpeg"
     },
     {
+      "id": "lis-b41ee04396",
+      "city": "lisbon",
+      "category": "electronic",
+      "title": "Quelza & Jesterr · Tiago & Inês Duarte",
+      "summary": "Saturday night at Lisbon's iconic waterfront club: Jesterr and Quelza in the Disco, Tiago and Inês Duarte in the Bar.",
+      "venue": "Lux Frágil",
+      "startAt": "2026-12-12T23:00:00.000Z",
+      "source": "Google Search · Lux Frágil",
+      "sourceId": "google-events",
+      "url": "https://www.luxfragil.com/",
+      "featured": false,
+      "manual": false,
+      "neighborhood": "Santa Apolónia",
+      "image": "https://cdn.luxfragil.com/guests/2223_20221121172437.jpg"
+    },
+    {
+      "id": "por-857b23dad8",
+      "city": "porto",
+      "category": "electronic",
+      "title": "K Koletivo w/ Marcal, Voorman & Ricardo P",
+      "summary": "Detroit, dub, and hypnotic techno night inside Porto's underground Gare club.",
+      "venue": "Gare Porto",
+      "startAt": "2026-12-12T23:00:00.000Z",
+      "source": "Google Search · Shotgun",
+      "sourceId": "google-events",
+      "url": "https://shotgun.live/en/cities/porto",
+      "featured": false,
+      "manual": false,
+      "neighborhood": "São Bento"
+    },
+    {
       "id": "por-806546b906",
       "city": "porto",
       "category": "concerts",
@@ -852,6 +913,36 @@
       "manual": false,
       "endAt": "2026-12-12T00:00:00.000Z",
       "image": "https://cdn.viralagenda.com/images/events/ext/1883514-4a5fcdef0adf46688dc9d5edb5441402.jpeg"
+    },
+    {
+      "id": "por-19cba85416",
+      "city": "porto",
+      "category": "electronic",
+      "title": "(In)Decente — Chapter 7",
+      "summary": "House, funk, and reggaeton club night at Pérola Negra in downtown Porto.",
+      "venue": "Pérola Negra",
+      "startAt": "2026-12-12T23:59:00.000Z",
+      "source": "Google Search · Shotgun",
+      "sourceId": "google-events",
+      "url": "https://shotgun.live/en/cities/porto",
+      "featured": false,
+      "manual": false,
+      "price": "€17.50"
+    },
+    {
+      "id": "por-bda5be9ade",
+      "city": "porto",
+      "category": "electronic",
+      "title": "Rhythm Events #41",
+      "summary": "Hard groove and techno lineup at GATE 13 Porto.",
+      "venue": "GATE 13",
+      "startAt": "2026-12-12T23:59:00.000Z",
+      "source": "Google Search · Shotgun",
+      "sourceId": "google-events",
+      "url": "https://shotgun.live/en/cities/porto",
+      "featured": false,
+      "manual": false,
+      "price": "€17.50"
     },
     {
       "id": "por-28b0b7c184",
@@ -918,6 +1009,54 @@
       "image": "https://cdn.viralagenda.com/images/events/d4573b49a49617b10431f5906a64fb1c-large.png"
     },
     {
+      "id": "por-7c9b8310e8",
+      "city": "porto",
+      "category": "concerts",
+      "title": "Glenn Miller Orchestra — In Christmas Mood",
+      "summary": "Classic big-band swing and festive arrangements live in Casa da Música's main auditorium.",
+      "venue": "Casa da Música · Sala Suggia",
+      "startAt": "2026-12-13T21:30:00.000Z",
+      "source": "Google Search · Casa da Música",
+      "sourceId": "google-events",
+      "url": "https://casadamusica.com/en/agenda/",
+      "featured": false,
+      "manual": false,
+      "neighborhood": "Boavista",
+      "image": "https://casadamusica.com/wp-content/uploads/2026/11/06112025nataladuasvozesfp016-slider-2400x1200-2.webp"
+    },
+    {
+      "id": "por-5fede2af14",
+      "city": "porto",
+      "category": "concerts",
+      "title": "The Nutcracker (O Quebra-Nozes)",
+      "summary": "Tchaikovsky's festive classic performed live at Sala Suggia in Porto.",
+      "venue": "Casa da Música · Sala Suggia",
+      "startAt": "2026-12-18T21:00:00.000Z",
+      "source": "Google Search · Casa da Música",
+      "sourceId": "google-events",
+      "url": "https://casadamusica.com/en/agenda/",
+      "featured": false,
+      "manual": false,
+      "neighborhood": "Boavista",
+      "image": "https://casadamusica.com/wp-content/uploads/2026/01/20261218-o-quebra-nozes-cartao.jpg"
+    },
+    {
+      "id": "por-acb55165e4",
+      "city": "porto",
+      "category": "talks",
+      "title": "PORTÁTIL com Bumba na Fofinha",
+      "summary": "Live improv comedy show featuring Porta dos Fundos' Portátil with special guest Bumba na Fofinha.",
+      "venue": "Super Bock Arena — Pavilhão Rosa Mota",
+      "startAt": "2026-12-18T21:30:00.000Z",
+      "source": "Google Search · Super Bock Arena",
+      "sourceId": "google-events",
+      "url": "https://www.superbockarena.pt/agenda/",
+      "featured": false,
+      "manual": false,
+      "price": "€28 – €38",
+      "image": "https://www.superbockarena.pt/wp-content/uploads/2026/09/h2n-portatil-porto_story-338x600.jpg"
+    },
+    {
       "id": "lis-9019966d73",
       "city": "lisbon",
       "category": "electronic",
@@ -934,6 +1073,21 @@
       "image": "https://images.xceed.me/events/banners/elysian-x-poetry-december-19th-lisboa-xceed-square-6b8e.png?w=1920&h=1080&ar=16:9&fm=auto"
     },
     {
+      "id": "lis-32cec63af3",
+      "city": "lisbon",
+      "category": "concerts",
+      "title": "Xmas in the Night — Reunião de Família",
+      "summary": "Rádio Comercial's annual Christmas arena concert at MEO Arena in Lisbon.",
+      "venue": "MEO Arena",
+      "startAt": "2026-12-19T21:00:00.000Z",
+      "source": "Google Search · MEO Arena",
+      "sourceId": "google-events",
+      "url": "https://arena.meo.pt/en/full-agenda",
+      "featured": false,
+      "manual": false,
+      "neighborhood": "Parque das Nações"
+    },
+    {
       "id": "por-c3b9b6df73",
       "city": "porto",
       "category": "electronic",
@@ -948,6 +1102,21 @@
       "manual": false,
       "endAt": "2026-12-20T04:00:00.000Z",
       "image": "https://images.xceed.me/events/banners/club-som-de-cristal-porto-xceed-square-d5e7.png?w=1920&h=1080&ar=16:9&fm=auto"
+    },
+    {
+      "id": "lis-b989159935",
+      "city": "lisbon",
+      "category": "electronic",
+      "title": "Mvria at Lux Frágil",
+      "summary": "Late-night electronic session with Mvria at Lisbon's Lux Frágil.",
+      "venue": "Lux Frágil",
+      "startAt": "2026-12-19T23:00:00.000Z",
+      "source": "Google Search · Lux Frágil",
+      "sourceId": "google-events",
+      "url": "https://www.luxfragil.com/",
+      "featured": false,
+      "manual": false,
+      "neighborhood": "Santa Apolónia"
     },
     {
       "id": "lis-0fddf42f6d",
@@ -982,6 +1151,21 @@
       "image": "https://images.xceed.me/events/banners/new-queers-eve-by-aurora-porto-porto-xceed-70e2.png?w=1920&h=1080&ar=16:9&fm=auto"
     },
     {
+      "id": "por-a73cd729c5",
+      "city": "porto",
+      "category": "arts",
+      "title": "Cirque du Soleil — OVO",
+      "summary": "Cirque du Soleil returns to Porto with OVO, a colorful acrobatic spectacle.",
+      "venue": "Super Bock Arena — Pavilhão Rosa Mota",
+      "startAt": "2027-01-06T20:30:00.000Z",
+      "source": "Google Search · Super Bock Arena",
+      "sourceId": "google-events",
+      "url": "https://www.superbockarena.pt/agenda/",
+      "featured": false,
+      "manual": false,
+      "price": "€45+"
+    },
+    {
       "id": "lis-a9d1a4901f",
       "city": "lisbon",
       "category": "electronic",
@@ -998,6 +1182,39 @@
       "image": "https://images.xceed.me/events/banners/restricted-moments-tour-anl-lisboa-xceed-square-2626.jpg?w=1920&h=1080&ar=16:9&fm=auto"
     },
     {
+      "id": "por-ad7fbacd3f",
+      "city": "porto",
+      "category": "festivals",
+      "title": "Primavera Sound Porto 2027",
+      "summary": "Four days of indie, rock, pop, and electronic music by the Atlantic featuring Fontaines D. C. , Hayley Williams, FKA twigs, The Chemical Brothers, Lola Young, and Tinashe.",
+      "venue": "Parque da Cidade",
+      "startAt": "2027-06-10T16:00:00.000Z",
+      "source": "Google Search · Primavera Sound",
+      "sourceId": "google-events",
+      "url": "https://www.primaverasound.com/en/porto",
+      "featured": true,
+      "manual": false,
+      "endAt": "2027-06-13T23:59:00.000Z",
+      "price": "€40 – €190",
+      "image": "https://assets-img.primaverasound.com/800x0/psweb/in20re9xpa6j9ttd13dm_1795694207772.jpg"
+    },
+    {
+      "id": "lis-bbdaeca8b9",
+      "city": "lisbon",
+      "category": "festivals",
+      "title": "NOS Alive 2027",
+      "summary": "Portugal's flagship summer music festival returns to Algés waterfront in Lisbon from July 8 to 10, 2027.",
+      "venue": "Passeio Marítimo de Algés",
+      "startAt": "2027-07-08T16:00:00.000Z",
+      "source": "Google Search · NOS Alive",
+      "sourceId": "google-events",
+      "url": "https://nosalive.com/en/",
+      "featured": false,
+      "manual": false,
+      "endAt": "2027-07-10T23:59:00.000Z",
+      "image": "https://nosalive.com/wp-content/uploads/2026/12/NA27_LineUp_LandingPage_Mobile_Diario_EN-3-scaled.png"
+    },
+    {
       "id": "por-7f53115dc3",
       "city": "porto",
       "category": "festivals",
@@ -1012,6 +1229,22 @@
       "manual": false,
       "endAt": "2027-08-08T09:00:00.000Z",
       "image": "https://images.xceed.me/events/banners/neopop-festival-2027-porto-xceed-square-ca7e.jpg?w=1920&h=1080&ar=16:9&fm=auto"
+    },
+    {
+      "id": "lis-7d0f40830c",
+      "city": "lisbon",
+      "category": "festivals",
+      "title": "MEO Kalorama 2027",
+      "summary": "Three days of music, art, and sustainability in Lisbon's Parque da Bela Vista (August 26–28, 2027).",
+      "venue": "Parque da Bela Vista",
+      "startAt": "2027-08-26T16:00:00.000Z",
+      "source": "Google Search · MEO Kalorama",
+      "sourceId": "google-events",
+      "url": "https://meokalorama.pt/en/",
+      "featured": false,
+      "manual": false,
+      "endAt": "2027-08-28T23:59:00.000Z",
+      "image": "https://meokalorama.pt/wp-content/uploads/elementor/thumbs/MEOKAL25_21_06_0111_DuarteTomas__DSC3299-Enhanced-NR-min-e1755679731545-raj19332g7wxww9j18n7zfqqt7ta7czybt3jdjhh68.jpg"
     },
     {
       "id": "lis-2f6c77c5ed",
