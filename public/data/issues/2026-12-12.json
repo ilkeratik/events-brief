@@ -1,7 +1,7 @@
 {
   "date": "2026-12-12",
   "edition": 1,
-  "generatedAt": "2026-12-12T23:21:37.115Z",
+  "generatedAt": "2026-12-12T23:23:44.824Z",
   "leadId": "por-ad7fbacd3f",
   "cities": [
     "porto",
@@ -125,16 +125,15 @@
     },
     {
       "id": "google-events",
-      "name": "Google Events",
-      "kind": "keyed",
+      "name": "Google Search Events",
+      "kind": "open",
       "cities": [
         "porto",
         "lisbon"
       ],
-      "status": "skipped_no_key",
-      "count": 0,
-      "envVar": "SERPAPI_KEY",
-      "note": "Set SERPAPI_KEY to enable live Google Events aggregation"
+      "status": "ok",
+      "count": 18,
+      "note": "Daily Google Search sweep (18 events)"
     },
     {
       "id": "instagram",
@@ -1043,18 +1042,21 @@
     {
       "id": "por-468a458dfb",
       "city": "porto",
-      "category": "concerts",
+      "category": "arts",
       "title": "Circo Coliseu Porto Ageas 2026",
-      "summary": "Circo Coliseu Porto Ageas 2026 @ Coliseu Porto Ageas | 13-12-2026",
+      "summary": "Classic Christmas circus season at Coliseu Porto Ageas' Sala Principal (running through Jan 3, 2027).",
       "venue": "Coliseu Porto Ageas",
       "startAt": "2026-12-13T10:00:00.000Z",
-      "source": "Viral Agenda",
-      "sourceId": "viral-agenda",
-      "url": "https://www.viralagenda.com/pt/events/1889328/circo-coliseu-porto-ageas-2026",
+      "source": "Coliseu Porto Ageas",
+      "sourceId": "google-events",
+      "url": "https://www.coliseu.pt/evento/20261213-circo-coliseu-porto-ageas-2026-1",
       "featured": false,
       "manual": false,
-      "endAt": "2026-12-13T11:45:00.000Z",
-      "image": "https://cdn.viralagenda.com/images/events/ext/1889328-20316c6ed369bdfbfef8297b1af8b1a3.jpg"
+      "neighborhood": "Baixa",
+      "image": "https://api.coliseu.pt/static/media/2026/11/24/9cc6e255-2bcf-413e-81e7-dc79d831dfb1.jpg",
+      "alsoOn": [
+        "Viral Agenda"
+      ]
     },
     {
       "id": "por-cb2a83b485",
@@ -1071,6 +1073,86 @@
       "manual": false,
       "endAt": "2026-12-13T00:00:00.000Z",
       "image": "https://cdn.viralagenda.com/images/events/ext/1898058-bca7af321adecadaa3d1c1ec5e09b694.jpg"
+    },
+    {
+      "id": "por-54c5dd7569",
+      "city": "porto",
+      "category": "markets",
+      "title": "Mercado de Natal na Praça da Batalha",
+      "summary": "Artisan crafts, gifts, and seasonal Portuguese gastronomy in downtown Porto (free entry through Dec 27).",
+      "venue": "Praça da Batalha",
+      "startAt": "2026-12-13T11:00:00.000Z",
+      "source": "Time Out Porto",
+      "sourceId": "google-events",
+      "url": "https://www.timeout.pt/porto/pt/coisas-para-fazer/melhores-mercados-natal-porto",
+      "featured": false,
+      "manual": false,
+      "neighborhood": "Baixa",
+      "isFree": true
+    },
+    {
+      "id": "lis-af8a7c3e10",
+      "city": "lisbon",
+      "category": "markets",
+      "title": "Mercado de Natal das Avenidas Novas",
+      "summary": "Lisbon's festive design, crafts, and gourmet market inside the iconic Campo Pequeno.",
+      "venue": "Sagres Campo Pequeno",
+      "startAt": "2026-12-13T11:00:00.000Z",
+      "source": "Campo Pequeno",
+      "sourceId": "google-events",
+      "url": "https://www.sagrescampopequeno.pt/pt/mercado-de-natal-avenidas-novas-2026",
+      "featured": false,
+      "manual": false,
+      "neighborhood": "Avenidas Novas",
+      "image": "https://www.sagrescampopequeno.pt/media/cache/list/rc/vbPVVlbx/uploads/cropped/Cartaz%20Mercado%20de%20Natal%202026_crop_6afc85b93a768.png?filters[relative_resize][widen]=700&filters[relative_resize][heighten]=1000"
+    },
+    {
+      "id": "lis-1e750a47bc",
+      "city": "lisbon",
+      "category": "arts",
+      "title": "Circo de Natal 2026 — Coliseu dos Recreios",
+      "summary": "Traditional Christmas circus show at Lisbon's historic Coliseu dos Recreios (Dec 5–27).",
+      "venue": "Coliseu dos Recreios",
+      "startAt": "2026-12-13T14:00:00.000Z",
+      "source": "Coliseu dos Recreios",
+      "sourceId": "google-events",
+      "url": "https://www.circocoliseu.com/",
+      "featured": false,
+      "manual": false,
+      "neighborhood": "Baixa",
+      "image": "https://www.circocoliseu.com/media/seed/poster-desktop-2026.png?w=1600"
+    },
+    {
+      "id": "lis-e8d55a218e",
+      "city": "lisbon",
+      "category": "talks",
+      "title": "Encontro de Final de Ano 2026 · Médicos Sem Fronteiras",
+      "summary": "Open year-end community talk and gathering hosted by Médecins Sans Frontières Portugal.",
+      "venue": "Biblioteca Orlando Ribeiro",
+      "startAt": "2026-12-13T15:00:00.000Z",
+      "source": "Eventbrite",
+      "sourceId": "google-events",
+      "url": "https://www.eventbrite.pt/d/portugal--lisboa/events/",
+      "featured": false,
+      "manual": false,
+      "neighborhood": "Telheiras",
+      "isFree": true
+    },
+    {
+      "id": "lis-a35a71c8ed",
+      "city": "lisbon",
+      "category": "markets",
+      "title": "Jerk & Wine Festival: Holiday Edition",
+      "summary": "Holiday edition food, wine, and music gathering in Lisbon's Beato neighborhood.",
+      "venue": "Tv. Grilo 1, Beato",
+      "startAt": "2026-12-13T17:00:00.000Z",
+      "source": "Eventbrite",
+      "sourceId": "google-events",
+      "url": "https://www.eventbrite.pt/d/portugal--lisboa/events/",
+      "featured": false,
+      "manual": false,
+      "neighborhood": "Beato",
+      "price": "€18.00+"
     },
     {
       "id": "lis-c6c254fe9f",
@@ -1103,6 +1185,67 @@
       "manual": false,
       "neighborhood": "Boavista",
       "image": "https://casadamusica.com/wp-content/uploads/2026/11/06112025nataladuasvozesfp016-slider-2400x1200-2.webp"
+    },
+    {
+      "id": "lis-bf7dc7de95",
+      "city": "lisbon",
+      "category": "talks",
+      "title": "Diogo Faro — Massa Mãe (Stand-Up Comedy)",
+      "summary": "Portuguese comedian Diogo Faro brings his solo stand-up show Massa Mãe to Teatro da Trindade.",
+      "venue": "Teatro da Trindade INATEL",
+      "startAt": "2026-12-15T21:00:00.000Z",
+      "source": "Teatro da Trindade",
+      "sourceId": "google-events",
+      "url": "https://teatrotrindade.inatel.pt/",
+      "featured": false,
+      "manual": false,
+      "neighborhood": "Chiado"
+    },
+    {
+      "id": "lis-d3695fbb3d",
+      "city": "lisbon",
+      "category": "concerts",
+      "title": "Concerto de Natal — Academia de Música de Santa Cecília",
+      "summary": "Free Christmas choral and orchestral concert inside Lisbon's Basílica da Estrela.",
+      "venue": "Basílica da Estrela",
+      "startAt": "2026-12-15T21:15:00.000Z",
+      "source": "Eventbrite",
+      "sourceId": "google-events",
+      "url": "https://www.eventbrite.pt/d/portugal--lisboa/events/",
+      "featured": false,
+      "manual": false,
+      "neighborhood": "Estrela",
+      "isFree": true
+    },
+    {
+      "id": "lis-54aa700bea",
+      "city": "lisbon",
+      "category": "concerts",
+      "title": "EmCasa: Intimate Concert with Mr. Gallini",
+      "summary": "Intimate live concert with Mr. Gallini in Lisbon, including food and drinks.",
+      "venue": "A Morte do Corvo",
+      "startAt": "2026-12-16T21:00:00.000Z",
+      "source": "Eventbrite",
+      "sourceId": "google-events",
+      "url": "https://www.eventbrite.pt/d/portugal--lisboa/events/",
+      "featured": false,
+      "manual": false,
+      "price": "€25.24+"
+    },
+    {
+      "id": "lis-e47d77203a",
+      "city": "lisbon",
+      "category": "talks",
+      "title": "8 Marvila Comedy Sessions",
+      "summary": "Thursday night stand-up comedy sessions at Lisbon's creative warehouse hub 8 Marvila.",
+      "venue": "8 Marvila",
+      "startAt": "2026-12-17T21:00:00.000Z",
+      "source": "Ticketline",
+      "sourceId": "google-events",
+      "url": "https://www.ticketline.pt/en/pesquisa?category=253",
+      "featured": false,
+      "manual": false,
+      "neighborhood": "Marvila"
     },
     {
       "id": "por-5fede2af14",
@@ -1138,6 +1281,21 @@
       "alsoOn": [
         "Super Bock Arena"
       ]
+    },
+    {
+      "id": "lis-86fe1c01af",
+      "city": "lisbon",
+      "category": "electronic",
+      "title": "Sunset Society — A Lisbon Christmas",
+      "summary": "Festive electronic sunset-to-night edition by Sunset Society in Lisbon.",
+      "venue": "Lisboa",
+      "startAt": "2026-12-19T18:00:00.000Z",
+      "source": "Shotgun",
+      "sourceId": "google-events",
+      "url": "https://shotgun.live/en/events/sunset-society-a-lisbon-christmas",
+      "featured": false,
+      "manual": false,
+      "image": "https://assets.shotgun.live/image/upload/c_limit,w_3840,fl_lossy,f_webp,q_auto:good/production/artworks/88572_ply1mj_rcmbcs.webp"
     },
     {
       "id": "lis-07f561da1b",
@@ -1191,6 +1349,22 @@
       "image": "https://images.xceed.me/events/banners/club-som-de-cristal-porto-xceed-square-d5e7.png?w=1920&h=1080&ar=16:9&fm=auto"
     },
     {
+      "id": "lis-ef8b138783",
+      "city": "lisbon",
+      "category": "electronic",
+      "title": "Bollywood Royale Party 2026",
+      "summary": "High-energy club night by Team Aatish at LAV — Lisboa ao Vivo.",
+      "venue": "LAV — Lisboa ao Vivo",
+      "startAt": "2026-12-19T22:00:00.000Z",
+      "source": "Eventbrite",
+      "sourceId": "google-events",
+      "url": "https://www.eventbrite.pt/d/portugal--lisboa/events/",
+      "featured": false,
+      "manual": false,
+      "neighborhood": "Marvila",
+      "price": "€17.50+"
+    },
+    {
       "id": "lis-b989159935",
       "city": "lisbon",
       "category": "electronic",
@@ -1242,6 +1416,21 @@
       "image": "https://www.superbockarena.pt/wp-content/uploads/2026/09/superbockarena-musical-1080x1920-1.jpg"
     },
     {
+      "id": "lis-1a0a5f1695",
+      "city": "lisbon",
+      "category": "electronic",
+      "title": "Voyage After Christmas",
+      "summary": "Post-Christmas electronic night in Lisbon presented by Voyage.",
+      "venue": "Lisboa",
+      "startAt": "2026-12-26T23:00:00.000Z",
+      "source": "Shotgun",
+      "sourceId": "google-events",
+      "url": "https://shotgun.live/en/events/voyage-cest-la-vie",
+      "featured": false,
+      "manual": false,
+      "image": "https://assets.shotgun.live/image/upload/c_limit,w_3840,fl_lossy,f_webp,q_auto:good/production/artworks/IMG_0878_kq2itk.png"
+    },
+    {
       "id": "por-408b321adf",
       "city": "porto",
       "category": "festivals",
@@ -1260,6 +1449,53 @@
       "image": "https://www.superbockarena.pt/wp-content/uploads/2026/09/superbockarena-musical-1080x1920-1.jpg"
     },
     {
+      "id": "por-ad060d39cf",
+      "city": "porto",
+      "category": "concerts",
+      "title": "Sinfonia Alpina de R. Strauss · Concertos Promenade",
+      "summary": "Sunday morning orchestral Promenade concert performing Richard Strauss' Alpine Symphony at Coliseu do Porto.",
+      "venue": "Coliseu Porto Ageas",
+      "startAt": "2026-12-27T11:30:00.000Z",
+      "source": "Ticketline",
+      "sourceId": "google-events",
+      "url": "https://www.ticketline.pt/evento/concertos-promenade-2026-102284",
+      "featured": false,
+      "manual": false,
+      "neighborhood": "Baixa",
+      "image": "https://info.ticketline.pt/images/Espectaculos/102284/cartaz.jpg?rev=20260923123016"
+    },
+    {
+      "id": "lis-ba269455ba",
+      "city": "lisbon",
+      "category": "electronic",
+      "title": "Throwback Lisboa — New Year's Eve at Carmo Rooftop",
+      "summary": "Weather-covered rooftop NYE celebration overlooking Lisbon with 80s, 90s, and 00s classics (20:00–04:00).",
+      "venue": "Carmo Rooftop",
+      "startAt": "2026-12-31T20:00:00.000Z",
+      "source": "Shotgun",
+      "sourceId": "google-events",
+      "url": "https://shotgun.live/en/events/throwback-lisboa-new-year-s-eve-2026",
+      "featured": false,
+      "manual": false,
+      "neighborhood": "Chiado",
+      "price": "€33.27+"
+    },
+    {
+      "id": "lis-abf9de6cf2",
+      "city": "lisbon",
+      "category": "electronic",
+      "title": "Gala Réveillon 2027 · Mercado de Santa Clara",
+      "summary": "New Year's Eve celebration with DJ sets by Venga Venga & Vladislove, artistic performances, grazing table, and midnight toast.",
+      "venue": "Mercado de Santa Clara",
+      "startAt": "2026-12-31T21:00:00.000Z",
+      "source": "Shotgun",
+      "sourceId": "google-events",
+      "url": "https://shotgun.live/en/events/gala-reveillon-mmxxvii-nye",
+      "featured": false,
+      "manual": false,
+      "neighborhood": "Alfama / Graça"
+    },
+    {
       "id": "lis-0fddf42f6d",
       "city": "lisbon",
       "category": "electronic",
@@ -1274,6 +1510,37 @@
       "manual": false,
       "endAt": "2027-01-01T06:00:00.000Z",
       "image": "https://images.xceed.me/events/banners/1-4-escuro-nye-lisboa-xceed-square-4947.jpg?w=1920&h=1080&ar=16:9&fm=auto"
+    },
+    {
+      "id": "lis-0659748541",
+      "city": "lisbon",
+      "category": "electronic",
+      "title": "Näwalla Réveillon 2026/2027",
+      "summary": "New Year's Eve music and countdown party in Lisbon with Näwalla.",
+      "venue": "Lisboa",
+      "startAt": "2026-12-31T22:00:00.000Z",
+      "source": "Shotgun",
+      "sourceId": "google-events",
+      "url": "https://shotgun.live/en/events/nawalla-reveillon",
+      "featured": false,
+      "manual": false,
+      "image": "https://assets.shotgun.live/image/upload/c_limit,ar_16:9,w_3840,fl_lossy,f_webp,q_auto:good/production/artworks/NAWALLA-NYE_site_oul5qw.png"
+    },
+    {
+      "id": "por-a630dd1ab3",
+      "city": "porto",
+      "category": "electronic",
+      "title": "Throwback Porto — New Year's Eve at The Baron's Hall",
+      "summary": "New Year's Eve party across the river in Gaia at Quinta dos Barões with 80s, 90s, and 00s dancefloor anthems (23:00–06:00).",
+      "venue": "The Baron's Hall & Gallery",
+      "startAt": "2026-12-31T23:00:00.000Z",
+      "source": "Shotgun",
+      "sourceId": "google-events",
+      "url": "https://shotgun.live/en/events/throwback-porto-new-year-s-eve-2026",
+      "featured": false,
+      "manual": false,
+      "neighborhood": "Vila Nova de Gaia",
+      "image": "https://assets.shotgun.live/image/upload/c_limit,w_384,fl_lossy,f_webp,q_5/production/artworks/Cartel_ne%C3%B3n_de_Fin_de_A%C3%B1o_en_Oporto_vyyn6m.png"
     },
     {
       "id": "por-080ee90b0d",
