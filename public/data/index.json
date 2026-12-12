@@ -1,15 +1,15 @@
 {
   "siteTitle": "Acontece",
-  "updatedAt": "2026-12-12T23:23:44.830Z",
+  "updatedAt": "2026-12-12T23:29:24.917Z",
   "latestDate": "2026-12-12",
   "issues": [
     {
       "date": "2026-12-12",
       "edition": 1,
       "leadTitle": "Primavera Sound Porto 2027",
-      "eventCount": 151,
-      "portoCount": 77,
-      "lisbonCount": 74,
+      "eventCount": 160,
+      "portoCount": 82,
+      "lisbonCount": 78,
       "categories": [
         "arts",
         "markets",

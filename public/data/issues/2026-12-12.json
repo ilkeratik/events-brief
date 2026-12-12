@@ -1,7 +1,7 @@
 {
   "date": "2026-12-12",
   "edition": 1,
-  "generatedAt": "2026-12-12T23:23:44.824Z",
+  "generatedAt": "2026-12-12T23:29:24.912Z",
   "leadId": "por-ad7fbacd3f",
   "cities": [
     "porto",
@@ -132,8 +132,8 @@
         "lisbon"
       ],
       "status": "ok",
-      "count": 18,
-      "note": "Daily Google Search sweep (18 events)"
+      "count": 9,
+      "note": "Daily Google Search sweep (9 events)"
     },
     {
       "id": "instagram",
@@ -465,6 +465,22 @@
       "url": "https://agenda.porto.pt/",
       "featured": false,
       "manual": false
+    },
+    {
+      "id": "por-69d0ea1af4",
+      "city": "porto",
+      "category": "electronic",
+      "title": "Eat The Soup × 3 Years Anniversary",
+      "summary": "House, indie dance, and tech house 3rd anniversary party at Canelas Creative House in Porto.",
+      "venue": "Canelas Creative House",
+      "startAt": "2026-12-12T18:00:00.000Z",
+      "source": "Shotgun",
+      "sourceId": "google-events",
+      "url": "https://shotgun.live/en/events/eat-the-soup-x-3-years-anniversary",
+      "featured": false,
+      "manual": false,
+      "neighborhood": "Boavista",
+      "price": "€25.00"
     },
     {
       "id": "por-8f1ae25e9e",
@@ -880,6 +896,21 @@
       "manual": false,
       "endAt": "2026-12-13T04:00:00.000Z",
       "image": "https://cdn.viralagenda.com/images/events/ext/1897874-0a8be4d316888a79fb98bfc21c15a14a.jpeg"
+    },
+    {
+      "id": "por-5e37d2f23b",
+      "city": "porto",
+      "category": "electronic",
+      "title": "Kokölò & Kings Of Harmony · Early Christmas",
+      "summary": "House, acid house, and techno Early Christmas party at Casas de Fez in Porto.",
+      "venue": "Casas de Fez",
+      "startAt": "2026-12-12T23:00:00.000Z",
+      "source": "Shotgun",
+      "sourceId": "google-events",
+      "url": "https://shotgun.live/en/events/kokolo-kings-of-harmony-early-christmas-at-casas-de-fez",
+      "featured": false,
+      "manual": false,
+      "image": "https://assets.shotgun.live/image/upload/c_limit,w_384,fl_lossy,f_webp,q_5/production/artworks/BANNER_FINAL_1_grmfax.png"
     },
     {
       "id": "por-806546b906",
@@ -1465,6 +1496,22 @@
       "image": "https://info.ticketline.pt/images/Espectaculos/102284/cartaz.jpg?rev=20260923123016"
     },
     {
+      "id": "lis-0989451a4e",
+      "city": "lisbon",
+      "category": "electronic",
+      "title": "New Year's Eve Sparkles · Dr. Bernard",
+      "summary": "Beachfront New Year's Eve dinner, party, and midnight fireworks on the beach at Dr. Bernard.",
+      "venue": "Dr. Bernard",
+      "startAt": "2026-12-31T19:30:00.000Z",
+      "source": "Shotgun",
+      "sourceId": "google-events",
+      "url": "https://shotgun.live/en/events/new-year-s-eve-sparkles-dr-bernard",
+      "featured": false,
+      "manual": false,
+      "neighborhood": "Costa da Caparica",
+      "price": "€40 – €90"
+    },
+    {
       "id": "lis-ba269455ba",
       "city": "lisbon",
       "category": "electronic",
@@ -1527,6 +1574,22 @@
       "image": "https://assets.shotgun.live/image/upload/c_limit,ar_16:9,w_3840,fl_lossy,f_webp,q_auto:good/production/artworks/NAWALLA-NYE_site_oul5qw.png"
     },
     {
+      "id": "lis-c814aa1a94",
+      "city": "lisbon",
+      "category": "electronic",
+      "title": "House Mouse × Europa: NYE + NYD (24h)",
+      "summary": "24-hour New Year's Eve + New Year's Day marathon party at Europa Club in Lisbon (22:00–22:00).",
+      "venue": "Europa Club",
+      "startAt": "2026-12-31T22:00:00.000Z",
+      "source": "Shotgun",
+      "sourceId": "google-events",
+      "url": "https://shotgun.live/en/events/house-mouse-x-europa-nye-nyd",
+      "featured": false,
+      "manual": false,
+      "neighborhood": "Cais do Sodré",
+      "price": "€22.57+"
+    },
+    {
       "id": "por-a630dd1ab3",
       "city": "porto",
       "category": "electronic",
@@ -1541,6 +1604,52 @@
       "manual": false,
       "neighborhood": "Vila Nova de Gaia",
       "image": "https://assets.shotgun.live/image/upload/c_limit,w_384,fl_lossy,f_webp,q_5/production/artworks/Cartel_ne%C3%B3n_de_Fin_de_A%C3%B1o_en_Oporto_vyyn6m.png"
+    },
+    {
+      "id": "por-55b3a74aee",
+      "city": "porto",
+      "category": "electronic",
+      "title": "Khaos — New Year's Eve 2026",
+      "summary": "New Year's Eve electronic celebration in Porto with main dancefloor and mezzanine VIP.",
+      "venue": "Porto",
+      "startAt": "2026-12-31T23:00:00.000Z",
+      "source": "Shotgun",
+      "sourceId": "google-events",
+      "url": "https://shotgun.live/en/events/khaos-new-year-s-eve-2026",
+      "featured": false,
+      "manual": false,
+      "price": "€15 – €75"
+    },
+    {
+      "id": "lis-c009174f81",
+      "city": "lisbon",
+      "category": "electronic",
+      "title": "Crepusculo Masquerade | New Year's Eve",
+      "summary": "Techno masquerade New Year's Eve celebration in Lisbon.",
+      "venue": "Lisboa",
+      "startAt": "2026-12-31T23:00:00.000Z",
+      "source": "Shotgun",
+      "sourceId": "google-events",
+      "url": "https://shotgun.live/en/events/crepusculo-techo-masquerade-new-year-s-eve",
+      "featured": false,
+      "manual": false,
+      "image": "https://assets.shotgun.live/image/upload/c_limit,w_384,fl_lossy,f_webp,q_5/production/artworks/E4B7C8AE-9AEB-4D55-8748-D9349D8E9360_if5jyr.png"
+    },
+    {
+      "id": "lis-303357c7c6",
+      "city": "lisbon",
+      "category": "electronic",
+      "title": "Disturb × Kømplex NYE Festival — 12h Nonstop [3 Rooms]",
+      "summary": "12-hour nonstop New Year's Eve techno & hard-electronic festival across 3 rooms at Komplex Lisbon.",
+      "venue": "Komplex Lisbon",
+      "startAt": "2026-12-31T23:30:00.000Z",
+      "source": "Shotgun",
+      "sourceId": "google-events",
+      "url": "https://shotgun.live/en/events/disturb-hard-w-onlynumbers-2",
+      "featured": false,
+      "manual": false,
+      "neighborhood": "Prior Velho",
+      "price": "€15 – €40"
     },
     {
       "id": "por-080ee90b0d",
@@ -1700,6 +1809,37 @@
       "endAt": "2027-01-16T21:30:00.000Z",
       "price": "28€ – 60€",
       "image": "https://www.superbockarena.pt/wp-content/uploads/2026/07/ostories_ticketline_1080x1920.jpg"
+    },
+    {
+      "id": "por-a6a1502808",
+      "city": "porto",
+      "category": "electronic",
+      "title": "Adiel at Switch Porto",
+      "summary": "Italian techno selector Adiel headlines Switch Porto on January 22, 2027.",
+      "venue": "Switch",
+      "startAt": "2027-01-22T23:00:00.000Z",
+      "source": "Shotgun",
+      "sourceId": "google-events",
+      "url": "https://shotgun.live/en/events/tijana-t-diana-oliveira",
+      "featured": false,
+      "manual": false,
+      "neighborhood": "Boavista"
+    },
+    {
+      "id": "por-9727ea6a1f",
+      "city": "porto",
+      "category": "electronic",
+      "title": "Crepusculo Porto · Maus Hábitos",
+      "summary": "Late-night electronic edition by Crepusculo at Porto's iconic Maus Hábitos.",
+      "venue": "Maus Hábitos",
+      "startAt": "2027-01-23T23:00:00.000Z",
+      "source": "Shotgun",
+      "sourceId": "google-events",
+      "url": "https://shotgun.live/en/events/crepusculo-porto-january-23",
+      "featured": false,
+      "manual": false,
+      "neighborhood": "Baixa",
+      "price": "€25 – €40"
     },
     {
       "id": "por-f6317b5242",
