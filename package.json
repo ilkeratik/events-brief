@@ -9,6 +9,8 @@
     "preview": "vite preview",
     "test": "node --test tests/*.test.mjs",
     "fetch:events": "node scripts/fetch-events-brief.mjs",
+    "crawl:spa": "node scripts/crawl-spa-events.mjs",
+    "import:google": "node scripts/import-google-events.mjs",
     "add:event": "node scripts/add-event.mjs"
   },
   "dependencies": {

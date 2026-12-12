@@ -1,22 +1,22 @@
 {
   "siteTitle": "Acontece",
-  "updatedAt": "2026-12-12T22:57:11.812Z",
+  "updatedAt": "2026-12-12T23:21:37.121Z",
   "latestDate": "2026-12-12",
   "issues": [
     {
       "date": "2026-12-12",
       "edition": 1,
-      "leadTitle": "Worakls",
-      "eventCount": 80,
-      "portoCount": 47,
-      "lisbonCount": 33,
+      "leadTitle": "Primavera Sound Porto 2027",
+      "eventCount": 134,
+      "portoCount": 74,
+      "lisbonCount": 60,
       "categories": [
         "arts",
         "markets",
+        "festivals",
         "electronic",
         "talks",
-        "concerts",
-        "festivals"
+        "concerts"
       ]
     }
   ]

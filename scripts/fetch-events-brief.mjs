@@ -19,6 +19,10 @@ import { fetchAgendaLisboa } from "./connectors/agenda-lx.mjs";
 import { fetchAgendaPorto } from "./connectors/agenda-porto.mjs";
 import { fetchXceed } from "./connectors/xceed.mjs";
 import { fetchCasaDaMusica } from "./connectors/casa-da-musica.mjs";
+import { fetchBol } from "./connectors/bol.mjs";
+import { fetchSuperBockArena } from "./connectors/super-bock-arena.mjs";
+import { fetchGulbenkian } from "./connectors/gulbenkian.mjs";
+import { fetchMeoArena } from "./connectors/meo-arena.mjs";
 import { fetchShotgun } from "./connectors/shotgun.mjs";
 import { fetchGoogleEvents } from "./connectors/google-events.mjs";
 import { fetchInstagram } from "./connectors/instagram.mjs";
@@ -32,6 +36,10 @@ const INDEX_PATH = path.join(DATA_DIR, "index.json");
 
 const CONNECTORS = [
   fetchViralAgenda,
+  fetchBol,
+  fetchSuperBockArena,
+  fetchMeoArena,
+  fetchGulbenkian,
   fetchAgendaLisboa,
   fetchAgendaPorto,
   fetchXceed,
@@ -151,12 +159,14 @@ async function main() {
     );
   }
 
-  // Preserve manually curated events from an existing edition for the same date
-  let manualEvents = [];
+  // Preserve manually curated and Google Search events from an existing edition for the same date
+  let preservedEvents = [];
   const issuePath = path.join(ISSUES_DIR, `${date}.json`);
   try {
     const existing = JSON.parse(await fs.readFile(issuePath, "utf8"));
-    manualEvents = (existing.events || []).filter((e) => e.manual);
+    preservedEvents = (existing.events || []).filter(
+      (e) => e.manual || e.sourceId === "google-events"
+    );
   } catch {
     // fresh edition
   }
@@ -172,7 +182,7 @@ async function main() {
     return Number.isNaN(ms) || ms >= cutoffMs;
   });
 
-  const combined = deduplicateEvents([...manualEvents, ...fresh]);
+  const combined = deduplicateEvents([...preservedEvents, ...fresh]);
 
   // Sort upcoming events (>= editionDate) first chronologically, then recent/ongoing items newest-first
   const todayStartMs = new Date(`${date}T00:00:00Z`).getTime();

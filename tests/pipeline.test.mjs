@@ -147,3 +147,28 @@ test("keyed connectors gracefully skip when API keys are unset and parse payload
   assert.equal(xParsed.length, 1);
   assert.equal(xParsed[0].url, "https://x.com/psporto/status/99");
 });
+
+test("new Portuguese venue connectors parse BOL, Gulbenkian, and MEO Arena cleanly", async () => {
+  const { detectBolCity } = await import("../scripts/connectors/bol.mjs");
+  const { parseGulbenkianHtml } = await import("../scripts/connectors/gulbenkian.mjs");
+  const { parseMeoArenaHtml } = await import("../scripts/connectors/meo-arena.mjs");
+
+  assert.equal(detectBolCity({ name: "Show", location: { name: "Coliseu do Porto" } }), "porto");
+  assert.equal(detectBolCity({ name: "Show", location: { name: "Teatro Tivoli Lisboa" } }), "lisbon");
+  assert.equal(detectBolCity({ name: "Show", location: { name: "Faro" } }), null);
+
+  const gEvents = parseGulbenkianHtml(
+    `<article class="fcg-card"><a href="https://gulbenkian.pt/evento/1"><img src="https://gulbenkian.pt/a.jpg"/></a><li class="fcg-card__meta-item">Música</li><h3 class="fcg-card__title">Orquestra Gulbenkian</h3><time>18 dez 2026</time></article>`,
+    "2026-12-12"
+  );
+  assert.equal(gEvents.length, 1);
+  assert.equal(gEvents[0].startAt, "2026-12-18T18:00:00.000Z");
+
+  const mEvents = parseMeoArenaHtml(
+    `<div class="agendaDestaquesUn"><a href="/en/agenda/muse-tour_en/16648"><img src="https://arena.wntech.com/1.jpg"/></a><h3>MUSE — Europa Tour</h3><span>19 DEC 2026</span></div>`,
+    "2026-12-12"
+  );
+  assert.equal(mEvents.length, 1);
+  assert.equal(mEvents[0].city, "lisbon");
+  assert.equal(mEvents[0].startAt, "2026-12-19T21:00:00.000Z");
+});
