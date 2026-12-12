@@ -68,8 +68,8 @@ export interface Dictionary {
 }
 
 const EN: Dictionary = {
-  siteTitle: "Events Brief",
-  siteTagline: "Porto & Lisbon Daily Cultural Radar",
+  siteTitle: "Acontece",
+  siteTagline: "What's Happening in Portugal · Porto & Lisbon",
   editionPrefix: "Edition",
   archive: "Archive",
   cardsView: "Cards",
@@ -153,8 +153,8 @@ const EN: Dictionary = {
 };
 
 const PT: Dictionary = {
-  siteTitle: "Events Brief",
-  siteTagline: "Radar Cultural Diário · Porto & Lisboa",
+  siteTitle: "Acontece",
+  siteTagline: "O que acontece em Portugal · Porto & Lisboa",
   editionPrefix: "Edição",
   archive: "Arquivo",
   cardsView: "Cartões",

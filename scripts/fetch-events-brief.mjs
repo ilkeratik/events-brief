@@ -105,7 +105,7 @@ export async function rebuildIndex() {
 
   summaries.reverse(); // newest first
   const index = {
-    siteTitle: "Events Brief",
+    siteTitle: "Acontece",
     updatedAt: new Date().toISOString(),
     latestDate: summaries[0]?.date ?? null,
     issues: summaries

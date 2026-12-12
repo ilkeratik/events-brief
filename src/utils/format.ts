@@ -137,9 +137,9 @@ export function downloadEventIcs(event: EventItem): void {
   const lines = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//Events Brief//Porto & Lisbon//EN",
+    "PRODID:-//Acontece//Porto & Lisboa//PT",
     "BEGIN:VEVENT",
-    `UID:${event.id}@events-brief`,
+    `UID:${event.id}@acontece.pt`,
     `DTSTAMP:${toIcsTimestamp(new Date().toISOString())}`,
     `DTSTART:${start}`,
     `DTEND:${end}`,
