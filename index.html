@@ -6,9 +6,21 @@
     <title>Acontece — O que acontece em Portugal · Porto &amp; Lisboa</title>
     <meta
       name="description"
-      content="Acontece: o radar cultural diário de concertos, festivais, eletrónica e eventos no Porto e em Lisboa."
+      content="Acontece: o radar cultural diário de concertos, festivais, eletrónica e eventos em Portugal — Porto e Lisboa."
     />
-    <meta name="theme-color" content="#f4f7fb" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Acontece — What's Happening in Portugal" />
+    <meta
+      property="og:description"
+      content="Concerts, festivals, nightlife, arts, and cultural radar across Porto & Lisbon — updated daily."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#f3f6fb" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231347a0'/%3E%3Cpath d='M32 12L36.5 27.5L52 32L36.5 36.5L32 52L27.5 36.5L12 32L27.5 27.5Z' fill='%23ffffff'/%3E%3C/svg%3E"
+    />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -24,7 +36,7 @@
             (!saved && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
           if (dark) {
             document.documentElement.setAttribute("data-theme", "dark");
-            document.querySelector('meta[name="theme-color"]')?.setAttribute("content", "#0b1220");
+            document.querySelector('meta[name="theme-color"]')?.setAttribute("content", "#09111f");
           }
         } catch (e) {}
       })();

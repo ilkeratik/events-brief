@@ -1,12 +1,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { AgendaView } from "./components/AgendaView";
-import { ArchiveDrawer } from "./components/ArchiveDrawer";
+import { CalendarView } from "./components/CalendarView";
 import { CategorySection } from "./components/CategorySection";
 import { EventDetailDrawer } from "./components/EventDetailDrawer";
 import { FilterBar } from "./components/FilterBar";
 import { Header } from "./components/Header";
 import { RadarHero } from "./components/RadarHero";
-import { SourcesModal } from "./components/SourcesModal";
 import { syncUrlParams, useEventsBrief } from "./hooks/useEventsBrief";
 import { useLocale } from "./hooks/useLocale";
 import { useTheme } from "./hooks/useTheme";
@@ -35,18 +33,16 @@ export function App() {
     error,
     seenIds,
     savedIds,
-    loadEdition,
     markSeen,
     toggleSave
   } = useEventsBrief();
 
   const [mode, setMode] = useState<ViewMode>(() => {
     const params = new URLSearchParams(window.location.search);
-    return params.get("view") === "agenda" ? "agenda" : "cards";
+    return params.get("view") === "calendar" ? "calendar" : "explore";
   });
-  const [archiveOpen, setArchiveOpen] = useState(false);
-  const [sourcesOpen, setSourcesOpen] = useState(false);
   const [selectedEvent, setSelectedEvent] = useState<EventItem | null>(null);
+  const [showBackTop, setShowBackTop] = useState(false);
 
   const [city, setCity] = useState<CityFilter>("all");
   const [timeWindow, setTimeWindow] = useState<TimeWindow>("all");
@@ -80,18 +76,6 @@ export function App() {
     [markSeen]
   );
 
-  const handleSelectEdition = useCallback(
-    (date: string) => {
-      setActiveCategory("all");
-      setTimeWindow("all");
-      setFreeOnly(false);
-      setSearchQuery("");
-      setSelectedEvent(null);
-      loadEdition(date);
-    },
-    [loadEdition]
-  );
-
   const resetFilters = useCallback(() => {
     setCity("all");
     setTimeWindow("all");
@@ -106,12 +90,17 @@ export function App() {
   }, [activeDate, index, mode]);
 
   useEffect(() => {
-    document.body.classList.toggle(
-      "scroll-locked",
-      archiveOpen || sourcesOpen || selectedEvent !== null
-    );
+    document.body.classList.toggle("scroll-locked", selectedEvent !== null);
     return () => document.body.classList.remove("scroll-locked");
-  }, [archiveOpen, sourcesOpen, selectedEvent]);
+  }, [selectedEvent]);
+
+  useEffect(() => {
+    function onScroll() {
+      setShowBackTop(window.scrollY > 520);
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     function handleKeyDown(e: KeyboardEvent) {
@@ -121,18 +110,13 @@ export function App() {
 
       if (e.key === "Escape") {
         if (selectedEvent) setSelectedEvent(null);
-        else if (archiveOpen) setArchiveOpen(false);
-        else if (sourcesOpen) setSourcesOpen(false);
         return;
       }
       if (inInput) return;
 
-      if (e.key === "v" || e.key === "V") {
+      if (e.key === "c" || e.key === "C") {
         e.preventDefault();
-        setMode((prev) => (prev === "cards" ? "agenda" : "cards"));
-      } else if (e.key === "a" || e.key === "A") {
-        e.preventDefault();
-        setArchiveOpen(true);
+        setMode((prev) => (prev === "explore" ? "calendar" : "explore"));
       } else if (e.key === "t" || e.key === "T") {
         e.preventDefault();
         toggleTheme();
@@ -147,14 +131,7 @@ export function App() {
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [archiveOpen, sourcesOpen, selectedEvent, toggleTheme, toggleLocale]);
-
-  const seenProgressPct = useMemo(() => {
-    const list = edition?.events ?? [];
-    if (list.length === 0) return 0;
-    const count = list.filter((e) => seenIds.has(e.id)).length;
-    return Math.round((count / list.length) * 100);
-  }, [edition, seenIds]);
+  }, [selectedEvent, toggleTheme, toggleLocale]);
 
   const { portoCount, lisbonCount } = useMemo(() => {
     const list = edition?.events ?? [];
@@ -164,13 +141,13 @@ export function App() {
     };
   }, [edition]);
 
-  const filteredEvents = useMemo(() => {
+  // Events filtered by city, category, freeOnly, and search (used by Calendar across all dates)
+  const calendarEvents = useMemo(() => {
     if (!edition) return [];
     const q = searchQuery.trim().toLowerCase();
 
     return edition.events.filter((ev) => {
       if (city !== "all" && ev.city !== city) return false;
-      if (!matchesTimeWindow(ev, timeWindow, edition.date)) return false;
       if (freeOnly && !ev.isFree) return false;
       if (activeCategory === "saved" && !savedIds.has(ev.id)) return false;
       if (
@@ -187,12 +164,17 @@ export function App() {
       }
       return true;
     });
-  }, [edition, city, timeWindow, freeOnly, activeCategory, searchQuery, savedIds]);
+  }, [edition, city, freeOnly, activeCategory, searchQuery, savedIds]);
+
+  const filteredEvents = useMemo(() => {
+    if (!edition) return [];
+    return calendarEvents.filter((ev) => matchesTimeWindow(ev, timeWindow, edition.date));
+  }, [edition, calendarEvents, timeWindow]);
 
   const heroData = useMemo(() => {
     if (
       !edition ||
-      mode === "agenda" ||
+      mode === "calendar" ||
       activeCategory !== "all" ||
       timeWindow !== "all" ||
       freeOnly ||
@@ -229,16 +211,9 @@ export function App() {
     })).filter((group) => group.events.length > 0);
   }, [filteredEvents, heroData]);
 
-  const activeSourcesCount = useMemo(
-    () => (edition ? edition.sources.filter((s) => s.status === "ok").length : 0),
-    [edition]
-  );
-
   return (
-    <>
-      <div className="read-progress-track" aria-hidden="true">
-        <div className="read-progress-bar" style={{ width: `${seenProgressPct}%` }} />
-      </div>
+    <div className="app-shell">
+      <div className="ambient-glow" aria-hidden="true" />
 
       <Header
         mode={mode}
@@ -248,14 +223,7 @@ export function App() {
         city={city}
         portoCount={portoCount}
         lisbonCount={lisbonCount}
-        editionDate={edition?.date ?? null}
-        editionNumber={edition?.edition ?? null}
-        archiveCount={index?.issues.length ?? 0}
-        activeSourcesCount={activeSourcesCount}
-        totalSourcesCount={edition?.sources.length ?? 0}
         onSelectCity={setCity}
-        onOpenArchive={() => setArchiveOpen(true)}
-        onOpenSources={() => setSourcesOpen(true)}
         onChangeMode={setMode}
         onToggleLocale={toggleLocale}
         onToggleTheme={toggleTheme}
@@ -283,11 +251,8 @@ export function App() {
             dict={dict}
             onSelectEvent={handleSelectEvent}
             onToggleSave={handleToggleSave}
-            onOpenAgenda={() => setMode("agenda")}
-            onFilterWeekend={() => {
-              setTimeWindow("weekend");
-              setMode("agenda");
-            }}
+            onOpenCalendar={() => setMode("calendar")}
+            onFilterWeekend={() => setTimeWindow("weekend")}
           />
         )}
 
@@ -304,7 +269,10 @@ export function App() {
             searchInputRef={searchInputRef}
             dict={dict}
             onSelectCity={setCity}
-            onSelectTimeWindow={setTimeWindow}
+            onSelectTimeWindow={(w) => {
+              setTimeWindow(w);
+              if (mode === "calendar") setMode("explore");
+            }}
             onSelectCategory={setActiveCategory}
             onToggleFreeOnly={() => setFreeOnly((prev) => !prev)}
             onSearchChange={setSearchQuery}
@@ -313,16 +281,9 @@ export function App() {
 
         {edition && (
           <section className="stories-container" aria-label="Upcoming events">
-            {filteredEvents.length === 0 ? (
-              <div className="status-banner">
-                <span>{dict.emptyFilter}</span>
-                <button type="button" className="btn-secondary" onClick={resetFilters}>
-                  {dict.clearFilters}
-                </button>
-              </div>
-            ) : mode === "agenda" ? (
-              <AgendaView
-                events={filteredEvents}
+            {mode === "calendar" ? (
+              <CalendarView
+                events={calendarEvents}
                 editionDate={edition.date}
                 savedIds={savedIds}
                 locale={locale}
@@ -330,6 +291,13 @@ export function App() {
                 onSelectEvent={handleSelectEvent}
                 onToggleSave={handleToggleSave}
               />
+            ) : filteredEvents.length === 0 ? (
+              <div className="status-banner">
+                <span>{dict.emptyFilter}</span>
+                <button type="button" className="btn-secondary" onClick={resetFilters}>
+                  {dict.clearFilters}
+                </button>
+              </div>
             ) : (
               groupedEvents.map(
                 ({ categoryId, events }: { categoryId: CategoryId; events: EventItem[] }) => (
@@ -355,14 +323,13 @@ export function App() {
           <div className="footer-rule" />
           <div className="footer-inner">
             <div>
-              <p className="footer-brand">{dict.siteTitle} · Porto &amp; Lisbon</p>
+              <p className="footer-brand">✦ {dict.siteTitle}</p>
               <p className="footer-note">{dict.footerNote}</p>
             </div>
             <div className="footer-links">
               <span className="mono-meta">
-                {dict.shortcutsLabel}: <kbd>V</kbd> {dict.cardsView}/{dict.agendaView} ·{" "}
-                <kbd>A</kbd> {dict.archive} · <kbd>L</kbd> EN/PT · <kbd>T</kbd> Theme ·{" "}
-                <kbd>/</kbd> Search
+                {dict.shortcutsLabel}: <kbd>C</kbd> {dict.calendarView} · <kbd>L</kbd> EN/PT ·{" "}
+                <kbd>T</kbd> Theme · <kbd>/</kbd> Search
               </span>
             </div>
           </div>
@@ -379,28 +346,22 @@ export function App() {
         onClose={() => setSelectedEvent(null)}
       />
 
-      <ArchiveDrawer
-        isOpen={archiveOpen}
-        issues={index?.issues ?? []}
-        activeDate={activeDate}
-        locale={locale}
-        dict={dict}
-        onSelectDate={handleSelectEdition}
-        onClose={() => setArchiveOpen(false)}
-      />
-
-      <SourcesModal
-        isOpen={sourcesOpen}
-        sources={edition?.sources ?? []}
-        dict={dict}
-        onClose={() => setSourcesOpen(false)}
-      />
+      {showBackTop && (
+        <button
+          type="button"
+          className="back-to-top"
+          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          aria-label={dict.backToTop}
+        >
+          ↑ {dict.backToTop}
+        </button>
+      )}
 
       {toast && (
         <div className="toast" role="status" aria-live="polite">
           {toast}
         </div>
       )}
-    </>
+    </div>
   );
 }

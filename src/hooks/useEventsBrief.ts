@@ -148,8 +148,8 @@ export function syncUrlParams(
   } else {
     url.searchParams.delete("date");
   }
-  if (mode === "agenda") {
-    url.searchParams.set("view", "agenda");
+  if (mode === "calendar") {
+    url.searchParams.set("view", "calendar");
   } else {
     url.searchParams.delete("view");
   }

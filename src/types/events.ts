@@ -12,9 +12,9 @@ export type CategoryId =
 
 export type FilterCategory = "all" | "saved" | CategoryId;
 
-export type TimeWindow = "all" | "tonight" | "weekend" | "week" | "festivals";
+export type TimeWindow = "all" | "tonight" | "tomorrow" | "weekend" | "week" | "festivals";
 
-export type ViewMode = "cards" | "agenda";
+export type ViewMode = "explore" | "calendar";
 
 export type Locale = "en" | "pt";
 

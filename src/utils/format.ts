@@ -106,6 +106,9 @@ export function matchesTimeWindow(
   if (window === "tonight") {
     return diffDays === 0;
   }
+  if (window === "tomorrow") {
+    return diffDays === 1;
+  }
   if (window === "weekend") {
     const dow = evDate.getUTCDay();
     const isWeekendDay = dow === 5 || dow === 6 || dow === 0;

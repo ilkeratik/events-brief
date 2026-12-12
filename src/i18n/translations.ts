@@ -3,17 +3,13 @@ import type { CategoryId, CityFilter, Locale, TimeWindow } from "../types/events
 export interface Dictionary {
   siteTitle: string;
   siteTagline: string;
-  editionPrefix: string;
-  archive: string;
-  cardsView: string;
-  agendaView: string;
-  sources: string;
+  exploreView: string;
+  calendarView: string;
   themeToggle: string;
   langToggle: string;
-  openAgendaCta: string;
+  openCalendarCta: string;
   tonightWeekendCta: string;
   eventsCount: (n: number) => string;
-  sourcesActive: (active: number, total: number) => string;
   cities: Record<CityFilter, string>;
   timeWindows: Record<TimeWindow, string>;
   categories: Record<CategoryId, { label: string; short: string }>;
@@ -36,21 +32,6 @@ export interface Dictionary {
   clearFilters: string;
   footerNote: string;
   shortcutsLabel: string;
-  archiveTitle: string;
-  archiveSubtitle: string;
-  archiveEmpty: string;
-  latestBadge: string;
-  sourcesTitle: string;
-  sourcesSubtitle: string;
-  sourcesOpenGroup: string;
-  sourcesKeyedGroup: string;
-  sourcesKeyHint: (envVar: string) => string;
-  statusLabels: {
-    ok: string;
-    skipped_no_key: string;
-    rate_limited: string;
-    error: string;
-  };
   share: string;
   alsoOn: string;
   quickRadarTitle: string;
@@ -64,31 +45,32 @@ export interface Dictionary {
   detailPrice: string;
   todayLabel: string;
   tomorrowLabel: string;
-  ongoingGroup: string;
+  calendarSelectDay: string;
+  calendarNoEvents: string;
+  calendarJumpToday: string;
+  weekdaysShort: string[];
+  backToTop: string;
 }
 
 const EN: Dictionary = {
   siteTitle: "Acontece",
-  siteTagline: "What's Happening in Portugal · Porto & Lisbon",
-  editionPrefix: "Edition",
-  archive: "Archive",
-  cardsView: "Cards",
-  agendaView: "Agenda",
-  sources: "Sources",
+  siteTagline: "What's Happening in Portugal",
+  exploreView: "Explore",
+  calendarView: "Calendar",
   themeToggle: "Toggle dark mode",
   langToggle: "Switch to Portuguese",
-  openAgendaCta: "Day-by-Day Agenda",
+  openCalendarCta: "Open Calendar",
   tonightWeekendCta: "This Weekend",
   eventsCount: (n) => `${n} ${n === 1 ? "event" : "events"}`,
-  sourcesActive: (active, total) => `${active}/${total} sources live`,
   cities: {
-    all: "Porto & Lisbon",
+    all: "All Portugal",
     porto: "Porto",
     lisbon: "Lisbon"
   },
   timeWindows: {
     all: "All Upcoming",
     tonight: "Tonight",
+    tomorrow: "Tomorrow",
     weekend: "This Weekend",
     week: "Next 7 Days",
     festivals: "Festivals & Ahead"
@@ -103,8 +85,8 @@ const EN: Dictionary = {
   },
   filterAll: "All",
   filterSaved: "Saved",
-  searchPlaceholder: "Search artist, venue, neighborhood…",
-  spotlightBadge: "Editor's Pick",
+  searchPlaceholder: "Search artist, venue, city…",
+  spotlightBadge: "Featured Pick",
   freeTag: "Free",
   seenTag: "Seen",
   save: "Save",
@@ -114,28 +96,12 @@ const EN: Dictionary = {
   copiedToast: "Event link copied",
   openTickets: "Tickets & Info",
   ticketsShort: "Info",
-  loadingEdition: "Loading today's cultural edition…",
-  errorEdition: "Unable to load edition:",
-  emptyFilter: "No events match these filters. Try widening the city, date window, or search.",
+  loadingEdition: "Curating what's happening in Portugal…",
+  errorEdition: "Unable to load events:",
+  emptyFilter: "No events match these filters. Try another city, date window, or search.",
   clearFilters: "Reset filters",
-  footerNote: "Automated daily radar for Porto & Lisbon. Updated every morning at 06:30 UTC.",
+  footerNote: "Acontece · Curated daily cultural radar for Portugal (Porto & Lisbon). Refreshed every morning.",
   shortcutsLabel: "Shortcuts",
-  archiveTitle: "Past Editions",
-  archiveSubtitle: "Browse previous daily snapshots of Porto & Lisbon events",
-  archiveEmpty: "No archived editions yet.",
-  latestBadge: "Latest",
-  sourcesTitle: "Source Connectors",
-  sourcesSubtitle:
-    "Live open sources run daily with zero keys. Walled-garden connectors (Google Events, Instagram, X) activate automatically when secrets are added.",
-  sourcesOpenGroup: "Open Public Sources",
-  sourcesKeyedGroup: "Pluggable API Connectors",
-  sourcesKeyHint: (envVar) => `Set ${envVar} in GitHub Secrets to enable`,
-  statusLabels: {
-    ok: "Live",
-    skipped_no_key: "Key Needed",
-    rate_limited: "Rate Limited",
-    error: "Unavailable"
-  },
   share: "Share",
   alsoOn: "Also on",
   quickRadarTitle: "Don't Miss · Up Next",
@@ -149,31 +115,32 @@ const EN: Dictionary = {
   detailPrice: "Admission",
   todayLabel: "Today",
   tomorrowLabel: "Tomorrow",
-  ongoingGroup: "Ongoing & Recent Highlights"
+  calendarSelectDay: "Select a day to see events",
+  calendarNoEvents: "No scheduled events on this date for the current filters.",
+  calendarJumpToday: "Today",
+  weekdaysShort: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+  backToTop: "Top"
 };
 
 const PT: Dictionary = {
   siteTitle: "Acontece",
-  siteTagline: "O que acontece em Portugal · Porto & Lisboa",
-  editionPrefix: "Edição",
-  archive: "Arquivo",
-  cardsView: "Cartões",
-  agendaView: "Agenda",
-  sources: "Fontes",
+  siteTagline: "O que acontece em Portugal",
+  exploreView: "Explorar",
+  calendarView: "Calendário",
   themeToggle: "Alternar modo escuro",
   langToggle: "Mudar para Inglês",
-  openAgendaCta: "Agenda por Dia",
+  openCalendarCta: "Ver Calendário",
   tonightWeekendCta: "Fim de Semana",
   eventsCount: (n) => `${n} ${n === 1 ? "evento" : "eventos"}`,
-  sourcesActive: (active, total) => `${active}/${total} fontes ativas`,
   cities: {
-    all: "Porto & Lisboa",
+    all: "Todo o País",
     porto: "Porto",
     lisbon: "Lisboa"
   },
   timeWindows: {
     all: "Todos",
     tonight: "Hoje",
+    tomorrow: "Amanhã",
     weekend: "Fim de Semana",
     week: "Próx. 7 Dias",
     festivals: "Festivais & Futuro"
@@ -188,8 +155,8 @@ const PT: Dictionary = {
   },
   filterAll: "Todos",
   filterSaved: "Guardados",
-  searchPlaceholder: "Pesquisar artista, sala, bairro…",
-  spotlightBadge: "Destaque do Dia",
+  searchPlaceholder: "Pesquisar artista, sala, cidade…",
+  spotlightBadge: "Destaque",
   freeTag: "Entrada Livre",
   seenTag: "Visto",
   save: "Guardar",
@@ -199,28 +166,12 @@ const PT: Dictionary = {
   copiedToast: "Link copiado",
   openTickets: "Bilhetes & Info",
   ticketsShort: "Info",
-  loadingEdition: "A carregar a edição cultural de hoje…",
-  errorEdition: "Não foi possível carregar a edição:",
-  emptyFilter: "Nenhum evento corresponde a estes filtros. Tenta alargar a cidade, datas ou pesquisa.",
+  loadingEdition: "A carregar o que acontece em Portugal…",
+  errorEdition: "Não foi possível carregar os eventos:",
+  emptyFilter: "Nenhum evento corresponde a estes filtros. Tenta outra cidade, data ou pesquisa.",
   clearFilters: "Limpar filtros",
-  footerNote: "Radar diário automático para o Porto e Lisboa. Atualizado todas as manhãs às 06:30 UTC.",
+  footerNote: "Acontece · Radar cultural diário para Portugal (Porto e Lisboa). Atualizado todas as manhãs.",
   shortcutsLabel: "Atalhos",
-  archiveTitle: "Edições Anteriores",
-  archiveSubtitle: "Explora edições diárias anteriores de eventos no Porto e Lisboa",
-  archiveEmpty: "Ainda não existem edições arquivadas.",
-  latestBadge: "Atual",
-  sourcesTitle: "Fontes & Conectores",
-  sourcesSubtitle:
-    "As fontes públicas correm diariamente sem chaves. Os conectores de API (Google Events, Instagram, X) ativam automaticamente ao configurar secrets.",
-  sourcesOpenGroup: "Fontes Públicas Abertas",
-  sourcesKeyedGroup: "Conectores de API Opcionais",
-  sourcesKeyHint: (envVar) => `Define ${envVar} nos GitHub Secrets para ativar`,
-  statusLabels: {
-    ok: "Ativa",
-    skipped_no_key: "Requer Chave",
-    rate_limited: "Limitada",
-    error: "Indisponível"
-  },
   share: "Partilhar",
   alsoOn: "Também em",
   quickRadarTitle: "Não Perder · A Seguir",
@@ -234,7 +185,11 @@ const PT: Dictionary = {
   detailPrice: "Entrada",
   todayLabel: "Hoje",
   tomorrowLabel: "Amanhã",
-  ongoingGroup: "Em Curso & Destaques Recentes"
+  calendarSelectDay: "Escolhe um dia para ver os eventos",
+  calendarNoEvents: "Sem eventos agendados neste dia para os filtros atuais.",
+  calendarJumpToday: "Hoje",
+  weekdaysShort: ["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb", "Dom"],
+  backToTop: "Topo"
 };
 
 export const DICTIONARIES: Record<Locale, Dictionary> = { en: EN, pt: PT };
