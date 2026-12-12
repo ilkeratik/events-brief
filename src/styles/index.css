@@ -110,10 +110,16 @@ body {
   margin: 0;
   font-family: var(--font-sans);
   background-color: var(--bg-canvas);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%231347a0' stroke-opacity='0.045' stroke-width='1'%3E%3Cpath d='M48 8L56 40L88 48L56 56L48 88L40 56L8 48L40 40Z'/%3E%3Ccircle cx='48' cy='48' r='6'/%3E%3Cpath d='M0 0L14 14M96 0L82 14M0 96L14 82M96 96L82 82'/%3E%3Ccircle cx='0' cy='0' r='8'/%3E%3Ccircle cx='96' cy='0' r='8'/%3E%3Ccircle cx='0' cy='96' r='8'/%3E%3Ccircle cx='96' cy='96' r='8'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 96px 96px;
   color: var(--ink-primary);
   line-height: 1.5;
   min-height: 100dvh;
   transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+[data-theme="dark"] body {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%235896ff' stroke-opacity='0.055' stroke-width='1'%3E%3Cpath d='M48 8L56 40L88 48L56 56L48 88L40 56L8 48L40 40Z'/%3E%3Ccircle cx='48' cy='48' r='6'/%3E%3Cpath d='M0 0L14 14M96 0L82 14M0 96L14 82M96 96L82 82'/%3E%3Ccircle cx='0' cy='0' r='8'/%3E%3Ccircle cx='96' cy='0' r='8'/%3E%3Ccircle cx='0' cy='96' r='8'/%3E%3Ccircle cx='96' cy='96' r='8'/%3E%3C/g%3E%3C/svg%3E");
 }
 
 body.scroll-locked {
@@ -160,33 +166,16 @@ kbd {
 
 /* Azulejo Ceramic Top Trim */
 .azulejo-trim {
-  height: 4px;
+  height: 7px;
   width: 100%;
-  background: repeating-linear-gradient(
-    90deg,
-    #1347a0 0px,
-    #1347a0 18px,
-    #3b7be3 18px,
-    #3b7be3 24px,
-    #dbe8fb 24px,
-    #dbe8fb 28px,
-    #1347a0 28px,
-    #1347a0 34px
-  );
+  background-color: #1347a0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='7' viewBox='0 0 28 7'%3E%3Cpath d='M14 0.5L17.5 3.5L14 6.5L10.5 3.5Z' fill='%23dbe8fb' fill-opacity='0.85'/%3E%3Ccircle cx='3.5' cy='3.5' r='1.1' fill='%2393c5fd' fill-opacity='0.8'/%3E%3Ccircle cx='24.5' cy='3.5' r='1.1' fill='%2393c5fd' fill-opacity='0.8'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
 }
 
 [data-theme="dark"] .azulejo-trim {
-  background: repeating-linear-gradient(
-    90deg,
-    #1d5ec9 0px,
-    #1d5ec9 18px,
-    #5896ff 18px,
-    #5896ff 24px,
-    #12233d 24px,
-    #12233d 28px,
-    #1d5ec9 28px,
-    #1d5ec9 34px
-  );
+  background-color: #163b7a;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='7' viewBox='0 0 28 7'%3E%3Cpath d='M14 0.5L17.5 3.5L14 6.5L10.5 3.5Z' fill='%2393c5fd' fill-opacity='0.75'/%3E%3Ccircle cx='3.5' cy='3.5' r='1.1' fill='%235896ff' fill-opacity='0.85'/%3E%3Ccircle cx='24.5' cy='3.5' r='1.1' fill='%235896ff' fill-opacity='0.85'/%3E%3C/svg%3E");
 }
 
 /* Reading / Discovery Progress Hairline */
@@ -1048,7 +1037,11 @@ kbd {
 .event-card-azulejo {
   position: relative;
   padding: 16px 18px 14px;
-  background: linear-gradient(135deg, var(--accent-softer) 0%, var(--bg-subtle) 100%);
+  background-color: var(--bg-subtle);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%231347a0' stroke-opacity='0.075' stroke-width='1'%3E%3Cpath d='M24 4L28 20L44 24L28 28L24 44L20 28L4 24L20 20Z'/%3E%3Ccircle cx='24' cy='24' r='3'/%3E%3C/g%3E%3C/svg%3E"),
+    linear-gradient(135deg, var(--accent-softer) 0%, var(--bg-subtle) 100%);
+  background-size: 48px 48px, cover;
   border-bottom: 1px solid var(--rule);
   display: flex;
   align-items: center;

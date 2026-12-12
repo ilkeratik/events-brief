@@ -43,8 +43,14 @@ export function Header({
             }}
           >
             <span className="brand-tile" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M12 2L14.6 9.4L22 12L14.6 14.6L12 22L9.4 14.6L2 12L9.4 9.4L12 2Z" />
+              <svg width="20" height="20" viewBox="0 0 32 32" fill="none">
+                <rect x="2.5" y="2.5" width="27" height="27" rx="5" stroke="currentColor" strokeOpacity="0.38" strokeWidth="1.4" />
+                <path d="M16 4.5L19.2 12.8L27.5 16L19.2 19.2L16 27.5L12.8 19.2L4.5 16L12.8 12.8L16 4.5Z" fill="currentColor" />
+                <circle cx="16" cy="16" r="2.6" fill="var(--accent)" />
+                <circle cx="7.5" cy="7.5" r="1.3" fill="currentColor" fillOpacity="0.75" />
+                <circle cx="24.5" cy="7.5" r="1.3" fill="currentColor" fillOpacity="0.75" />
+                <circle cx="7.5" cy="24.5" r="1.3" fill="currentColor" fillOpacity="0.75" />
+                <circle cx="24.5" cy="24.5" r="1.3" fill="currentColor" fillOpacity="0.75" />
               </svg>
             </span>
             <span className="brand-text">
