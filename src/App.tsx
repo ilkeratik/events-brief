@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { BottomNav } from "./components/BottomNav";
 import { CalendarView } from "./components/CalendarView";
 import { CategorySection } from "./components/CategorySection";
 import { EventDetailDrawer } from "./components/EventDetailDrawer";
@@ -356,6 +357,35 @@ export function App() {
           ↑ {dict.backToTop}
         </button>
       )}
+
+      <BottomNav
+        mode={mode}
+        activeCategory={activeCategory}
+        savedCount={savedIds.size}
+        dict={dict}
+        onSelectExplore={() => {
+          setMode("explore");
+          if (activeCategory === "saved") setActiveCategory("all");
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }}
+        onSelectCalendar={() => {
+          setMode("calendar");
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }}
+        onFocusSearch={() => {
+          setMode("explore");
+          window.setTimeout(() => {
+            searchInputRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+            searchInputRef.current?.focus();
+          }, 80);
+        }}
+        onSelectSaved={() => {
+          setMode("explore");
+          setActiveCategory("saved");
+          setTimeWindow("all");
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }}
+      />
 
       {toast && (
         <div className="toast" role="status" aria-live="polite">

@@ -50,6 +50,10 @@ export function EventDetailDrawer({
       }}
     >
       <aside className="drawer-panel">
+        <div className="sheet-handle-wrap" aria-hidden="true">
+          <span className="sheet-handle" />
+        </div>
+
         <div className="drawer-header">
           <div>
             <h2 className="drawer-title">{dict.quickViewTitle}</h2>
@@ -112,16 +116,18 @@ export function EventDetailDrawer({
           </div>
 
           <p className="detail-summary">{event.summary}</p>
+        </div>
 
-          <div className="detail-actions">
-            <a
-              href={event.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-primary"
-            >
-              {dict.openTickets} ↗
-            </a>
+        <div className="drawer-sticky-footer">
+          <a
+            href={event.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-primary drawer-primary-cta"
+          >
+            {dict.openTickets} ↗
+          </a>
+          <div className="drawer-secondary-row">
             <button
               type="button"
               className={`btn-secondary ${isSaved ? "is-saved" : ""}`}
@@ -132,13 +138,8 @@ export function EventDetailDrawer({
             <button type="button" className="btn-secondary" onClick={handleAddCalendar}>
               📅 {dict.addToCalendar}
             </button>
-            <button
-              type="button"
-              className="btn-secondary"
-              style={{ gridColumn: "1 / -1" }}
-              onClick={handleCopyLink}
-            >
-              🔗 {dict.share}
+            <button type="button" className="btn-secondary" onClick={handleCopyLink} aria-label={dict.share}>
+              🔗
             </button>
           </div>
         </div>
