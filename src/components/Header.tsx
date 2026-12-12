@@ -53,7 +53,7 @@ export function Header({
             type="button"
             className="brand-mark"
             onClick={() => {
-              onChangeMode("brief");
+              onChangeMode("cards");
               window.scrollTo({ top: 0, behavior: "smooth" });
             }}
           >
@@ -107,22 +107,22 @@ export function Header({
             <button
               type="button"
               role="tab"
-              aria-selected={mode === "brief"}
-              className={`seg-btn ${mode === "brief" ? "is-active" : ""}`}
-              onClick={() => onChangeMode("brief")}
+              aria-selected={mode === "cards"}
+              className={`seg-btn ${mode === "cards" ? "is-active" : ""}`}
+              onClick={() => onChangeMode("cards")}
             >
-              <span>{dict.brief}</span>
+              <span>{dict.cardsView}</span>
             </button>
             <button
               type="button"
               role="tab"
-              aria-selected={mode === "reels"}
-              className={`seg-btn ${mode === "reels" ? "is-active" : ""}`}
-              onClick={() => onChangeMode("reels")}
-              title={`${dict.reels} (R)`}
+              aria-selected={mode === "agenda"}
+              className={`seg-btn ${mode === "agenda" ? "is-active" : ""}`}
+              onClick={() => onChangeMode("agenda")}
+              title={`${dict.agendaView} (V)`}
             >
-              <span>{dict.reels}</span>
-              <span className="kbd-hint">R</span>
+              <span>{dict.agendaView}</span>
+              <span className="kbd-hint">V</span>
             </button>
           </div>
         </div>

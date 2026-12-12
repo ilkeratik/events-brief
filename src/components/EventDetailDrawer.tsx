@@ -8,7 +8,6 @@ interface EventDetailDrawerProps {
   locale: Locale;
   dict: Dictionary;
   onToggleSave: (id: string) => void;
-  onOpenInReels: (id: string) => void;
   onShowToast: (msg: string) => void;
   onClose: () => void;
 }
@@ -19,7 +18,6 @@ export function EventDetailDrawer({
   locale,
   dict,
   onToggleSave,
-  onOpenInReels,
   onShowToast,
   onClose
 }: EventDetailDrawerProps) {
@@ -137,15 +135,10 @@ export function EventDetailDrawer({
             <button
               type="button"
               className="btn-secondary"
-              onClick={() => {
-                onClose();
-                onOpenInReels(event.id);
-              }}
+              style={{ gridColumn: "1 / -1" }}
+              onClick={handleCopyLink}
             >
-              ▶ {dict.openInReels}
-            </button>
-            <button type="button" className="btn-secondary" onClick={handleCopyLink}>
-              🔗 {dict.reelsShare}
+              🔗 {dict.share}
             </button>
           </div>
         </div>

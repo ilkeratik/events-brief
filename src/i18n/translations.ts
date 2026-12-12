@@ -1,17 +1,17 @@
-import type { CategoryId, CityFilter, Locale, ReelsDeckMode, TimeWindow } from "../types/events";
+import type { CategoryId, CityFilter, Locale, TimeWindow } from "../types/events";
 
 export interface Dictionary {
   siteTitle: string;
   siteTagline: string;
   editionPrefix: string;
   archive: string;
-  brief: string;
-  reels: string;
+  cardsView: string;
+  agendaView: string;
   sources: string;
   themeToggle: string;
   langToggle: string;
-  startReels: string;
-  tonightWeekendReels: string;
+  openAgendaCta: string;
+  tonightWeekendCta: string;
   eventsCount: (n: number) => string;
   sourcesActive: (active: number, total: number) => string;
   cities: Record<CityFilter, string>;
@@ -30,8 +30,6 @@ export interface Dictionary {
   copiedToast: string;
   openTickets: string;
   ticketsShort: string;
-  openInReels: string;
-  swipeBeat: string;
   loadingEdition: string;
   errorEdition: string;
   emptyFilter: string;
@@ -53,15 +51,7 @@ export interface Dictionary {
     rate_limited: string;
     error: string;
   };
-  reelsDeck: Record<ReelsDeckMode, string>;
-  reelsHoldHint: string;
-  reelsDoneTitle: string;
-  reelsDoneSub: (n: number) => string;
-  reelsBackToBrief: string;
-  reelsPreviousEdition: string;
-  reelsAutoOff: string;
-  reelsNextBeat: string;
-  reelsShare: string;
+  share: string;
   alsoOn: string;
   quickRadarTitle: string;
   freeOnly: string;
@@ -72,6 +62,9 @@ export interface Dictionary {
   detailWhere: string;
   detailSource: string;
   detailPrice: string;
+  todayLabel: string;
+  tomorrowLabel: string;
+  ongoingGroup: string;
 }
 
 const EN: Dictionary = {
@@ -79,13 +72,13 @@ const EN: Dictionary = {
   siteTagline: "Porto & Lisbon Daily Cultural Radar",
   editionPrefix: "Edition",
   archive: "Archive",
-  brief: "Brief",
-  reels: "Reels",
+  cardsView: "Cards",
+  agendaView: "Agenda",
   sources: "Sources",
   themeToggle: "Toggle dark mode",
   langToggle: "Switch to Portuguese",
-  startReels: "Swipe Reels",
-  tonightWeekendReels: "Tonight & Weekend",
+  openAgendaCta: "Day-by-Day Agenda",
+  tonightWeekendCta: "This Weekend",
   eventsCount: (n) => `${n} ${n === 1 ? "event" : "events"}`,
   sourcesActive: (active, total) => `${active}/${total} sources live`,
   cities: {
@@ -121,8 +114,6 @@ const EN: Dictionary = {
   copiedToast: "Event link copied",
   openTickets: "Tickets & Info",
   ticketsShort: "Info",
-  openInReels: "View in Reels",
-  swipeBeat: "Swipe beat",
   loadingEdition: "Loading today's cultural edition…",
   errorEdition: "Unable to load edition:",
   emptyFilter: "No events match these filters. Try widening the city, date window, or search.",
@@ -145,20 +136,7 @@ const EN: Dictionary = {
     rate_limited: "Rate Limited",
     error: "Unavailable"
   },
-  reelsDeck: {
-    all: "All",
-    topPicks: "Top Picks",
-    tonightWeekend: "Weekend",
-    saved: "Saved"
-  },
-  reelsHoldHint: "Hold to pause · ↑↓ swipe · N next beat · S save",
-  reelsDoneTitle: "You've scanned the full radar.",
-  reelsDoneSub: (n) => `${n} curated events reviewed across Porto & Lisbon.`,
-  reelsBackToBrief: "Back to Brief",
-  reelsPreviousEdition: "Previous Edition",
-  reelsAutoOff: "Auto",
-  reelsNextBeat: "Next beat",
-  reelsShare: "Share",
+  share: "Share",
   alsoOn: "Also on",
   quickRadarTitle: "Don't Miss · Up Next",
   freeOnly: "Free",
@@ -168,7 +146,10 @@ const EN: Dictionary = {
   detailWhen: "When",
   detailWhere: "Venue",
   detailSource: "Source",
-  detailPrice: "Admission"
+  detailPrice: "Admission",
+  todayLabel: "Today",
+  tomorrowLabel: "Tomorrow",
+  ongoingGroup: "Ongoing & Recent Highlights"
 };
 
 const PT: Dictionary = {
@@ -176,13 +157,13 @@ const PT: Dictionary = {
   siteTagline: "Radar Cultural Diário · Porto & Lisboa",
   editionPrefix: "Edição",
   archive: "Arquivo",
-  brief: "Resumo",
-  reels: "Reels",
+  cardsView: "Cartões",
+  agendaView: "Agenda",
   sources: "Fontes",
   themeToggle: "Alternar modo escuro",
   langToggle: "Mudar para Inglês",
-  startReels: "Ver em Reels",
-  tonightWeekendReels: "Hoje & Fim de Semana",
+  openAgendaCta: "Agenda por Dia",
+  tonightWeekendCta: "Fim de Semana",
   eventsCount: (n) => `${n} ${n === 1 ? "evento" : "eventos"}`,
   sourcesActive: (active, total) => `${active}/${total} fontes ativas`,
   cities: {
@@ -218,8 +199,6 @@ const PT: Dictionary = {
   copiedToast: "Link copiado",
   openTickets: "Bilhetes & Info",
   ticketsShort: "Info",
-  openInReels: "Ver em Reels",
-  swipeBeat: "Ver secção",
   loadingEdition: "A carregar a edição cultural de hoje…",
   errorEdition: "Não foi possível carregar a edição:",
   emptyFilter: "Nenhum evento corresponde a estes filtros. Tenta alargar a cidade, datas ou pesquisa.",
@@ -242,20 +221,7 @@ const PT: Dictionary = {
     rate_limited: "Limitada",
     error: "Indisponível"
   },
-  reelsDeck: {
-    all: "Todos",
-    topPicks: "Destaques",
-    tonightWeekend: "Fim de Semana",
-    saved: "Guardados"
-  },
-  reelsHoldHint: "Prime para pausar · ↑↓ navegar · N próxima secção · S guardar",
-  reelsDoneTitle: "Percorreste todo o radar.",
-  reelsDoneSub: (n) => `${n} eventos curados revistos entre o Porto e Lisboa.`,
-  reelsBackToBrief: "Voltar ao Resumo",
-  reelsPreviousEdition: "Edição Anterior",
-  reelsAutoOff: "Auto",
-  reelsNextBeat: "Próxima secção",
-  reelsShare: "Partilhar",
+  share: "Partilhar",
   alsoOn: "Também em",
   quickRadarTitle: "Não Perder · A Seguir",
   freeOnly: "Gratuito",
@@ -265,7 +231,10 @@ const PT: Dictionary = {
   detailWhen: "Quando",
   detailWhere: "Local",
   detailSource: "Fonte",
-  detailPrice: "Entrada"
+  detailPrice: "Entrada",
+  todayLabel: "Hoje",
+  tomorrowLabel: "Amanhã",
+  ongoingGroup: "Em Curso & Destaques Recentes"
 };
 
 export const DICTIONARIES: Record<Locale, Dictionary> = { en: EN, pt: PT };

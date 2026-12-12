@@ -14,9 +14,7 @@ export type FilterCategory = "all" | "saved" | CategoryId;
 
 export type TimeWindow = "all" | "tonight" | "weekend" | "week" | "festivals";
 
-export type ViewMode = "brief" | "reels";
-
-export type ReelsDeckMode = "all" | "topPicks" | "tonightWeekend" | "saved";
+export type ViewMode = "cards" | "agenda";
 
 export type Locale = "en" | "pt";
 

@@ -13,8 +13,6 @@ interface CategorySectionProps {
   onSelectEvent: (ev: EventItem) => void;
   onMarkSeen: (id: string) => void;
   onToggleSave: (id: string) => void;
-  onOpenInReels: (id: string) => void;
-  onSwipeCategory: (cat: CategoryId) => void;
 }
 
 export function CategorySection({
@@ -26,9 +24,7 @@ export function CategorySection({
   dict,
   onSelectEvent,
   onMarkSeen,
-  onToggleSave,
-  onOpenInReels,
-  onSwipeCategory
+  onToggleSave
 }: CategorySectionProps) {
   const catColor = CATEGORIES[categoryId].color;
 
@@ -47,15 +43,6 @@ export function CategorySection({
           </h2>
           <span className="pill-count">{events.length}</span>
         </div>
-
-        <button
-          type="button"
-          className="btn-ghost"
-          onClick={() => onSwipeCategory(categoryId)}
-        >
-          <span>{dict.swipeBeat}</span>
-          <span aria-hidden="true">→</span>
-        </button>
       </div>
 
       <div className="topic-grid">
@@ -70,7 +57,6 @@ export function CategorySection({
             onSelectEvent={onSelectEvent}
             onMarkSeen={onMarkSeen}
             onToggleSave={onToggleSave}
-            onOpenInReels={onOpenInReels}
           />
         ))}
       </div>

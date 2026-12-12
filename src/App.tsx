@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { AgendaView } from "./components/AgendaView";
 import { ArchiveDrawer } from "./components/ArchiveDrawer";
 import { CategorySection } from "./components/CategorySection";
 import { EventDetailDrawer } from "./components/EventDetailDrawer";
 import { FilterBar } from "./components/FilterBar";
 import { Header } from "./components/Header";
 import { RadarHero } from "./components/RadarHero";
-import { ReelsView } from "./components/ReelsView";
 import { SourcesModal } from "./components/SourcesModal";
 import { syncUrlParams, useEventsBrief } from "./hooks/useEventsBrief";
 import { useLocale } from "./hooks/useLocale";
@@ -17,17 +17,10 @@ import {
   type CityFilter,
   type EventItem,
   type FilterCategory,
-  type ReelsDeckMode,
   type TimeWindow,
   type ViewMode
 } from "./types/events";
 import { matchesTimeWindow } from "./utils/format";
-
-interface ReelsLaunchConfig {
-  deckMode: ReelsDeckMode;
-  startEventId: string | null;
-  startCategory: CategoryId | null;
-}
 
 export function App() {
   const { theme, toggleTheme } = useTheme();
@@ -49,12 +42,7 @@ export function App() {
 
   const [mode, setMode] = useState<ViewMode>(() => {
     const params = new URLSearchParams(window.location.search);
-    return params.get("view") === "reels" ? "reels" : "brief";
-  });
-  const [reelsLaunch, setReelsLaunch] = useState<ReelsLaunchConfig>({
-    deckMode: "all",
-    startEventId: null,
-    startCategory: null
+    return params.get("view") === "agenda" ? "agenda" : "cards";
   });
   const [archiveOpen, setArchiveOpen] = useState(false);
   const [sourcesOpen, setSourcesOpen] = useState(false);
@@ -92,16 +80,6 @@ export function App() {
     [markSeen]
   );
 
-  const openReels = useCallback((opts: Partial<ReelsLaunchConfig> = {}) => {
-    setSelectedEvent(null);
-    setReelsLaunch({
-      deckMode: opts.deckMode ?? "all",
-      startEventId: opts.startEventId ?? null,
-      startCategory: opts.startCategory ?? null
-    });
-    setMode("reels");
-  }, []);
-
   const handleSelectEdition = useCallback(
     (date: string) => {
       setActiveCategory("all");
@@ -130,10 +108,10 @@ export function App() {
   useEffect(() => {
     document.body.classList.toggle(
       "scroll-locked",
-      mode === "reels" || archiveOpen || sourcesOpen || selectedEvent !== null
+      archiveOpen || sourcesOpen || selectedEvent !== null
     );
     return () => document.body.classList.remove("scroll-locked");
-  }, [mode, archiveOpen, sourcesOpen, selectedEvent]);
+  }, [archiveOpen, sourcesOpen, selectedEvent]);
 
   useEffect(() => {
     function handleKeyDown(e: KeyboardEvent) {
@@ -147,11 +125,11 @@ export function App() {
         else if (sourcesOpen) setSourcesOpen(false);
         return;
       }
-      if (inInput || mode === "reels") return;
+      if (inInput) return;
 
-      if (e.key === "r" || e.key === "R") {
+      if (e.key === "v" || e.key === "V") {
         e.preventDefault();
-        openReels();
+        setMode((prev) => (prev === "cards" ? "agenda" : "cards"));
       } else if (e.key === "a" || e.key === "A") {
         e.preventDefault();
         setArchiveOpen(true);
@@ -169,7 +147,7 @@ export function App() {
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [archiveOpen, sourcesOpen, selectedEvent, mode, openReels, toggleTheme, toggleLocale]);
+  }, [archiveOpen, sourcesOpen, selectedEvent, toggleTheme, toggleLocale]);
 
   const seenProgressPct = useMemo(() => {
     const list = edition?.events ?? [];
@@ -211,10 +189,10 @@ export function App() {
     });
   }, [edition, city, timeWindow, freeOnly, activeCategory, searchQuery, savedIds]);
 
-  // Show the above-the-fold Hero Radar when browsing default view (all categories, no search)
   const heroData = useMemo(() => {
     if (
       !edition ||
+      mode === "agenda" ||
       activeCategory !== "all" ||
       timeWindow !== "all" ||
       freeOnly ||
@@ -230,7 +208,6 @@ export function App() {
       filteredEvents[0];
 
     const others = filteredEvents.filter((e) => e.id !== spotlight.id);
-    // Pick 4 diverse high-signal highlights (preferring events with images & balancing Porto/Lisbon)
     const prioritized = [
       ...others.filter((e) => Boolean(e.image)),
       ...others.filter((e) => !e.image)
@@ -239,7 +216,7 @@ export function App() {
     const heroIds = new Set([spotlight.id, ...upNext.map((e) => e.id)]);
 
     return { spotlight, upNext, heroIds };
-  }, [edition, filteredEvents, activeCategory, timeWindow, freeOnly, searchQuery]);
+  }, [edition, mode, filteredEvents, activeCategory, timeWindow, freeOnly, searchQuery]);
 
   const groupedEvents = useMemo(() => {
     const rest = heroData
@@ -251,12 +228,6 @@ export function App() {
       events: rest.filter((e) => e.category === categoryId)
     })).filter((group) => group.events.length > 0);
   }, [filteredEvents, heroData]);
-
-  const previousEdition = useMemo(() => {
-    const list = index?.issues ?? [];
-    const idx = list.findIndex((item) => item.date === activeDate);
-    return idx !== -1 ? list[idx + 1] ?? null : null;
-  }, [index, activeDate]);
 
   const activeSourcesCount = useMemo(
     () => (edition ? edition.sources.filter((s) => s.status === "ok").length : 0),
@@ -285,7 +256,7 @@ export function App() {
         onSelectCity={setCity}
         onOpenArchive={() => setArchiveOpen(true)}
         onOpenSources={() => setSourcesOpen(true)}
-        onChangeMode={(next) => (next === "reels" ? openReels() : setMode("brief"))}
+        onChangeMode={setMode}
         onToggleLocale={toggleLocale}
         onToggleTheme={toggleTheme}
       />
@@ -312,8 +283,11 @@ export function App() {
             dict={dict}
             onSelectEvent={handleSelectEvent}
             onToggleSave={handleToggleSave}
-            onStartReels={() => openReels({ deckMode: "all" })}
-            onStartWeekendReels={() => openReels({ deckMode: "tonightWeekend" })}
+            onOpenAgenda={() => setMode("agenda")}
+            onFilterWeekend={() => {
+              setTimeWindow("weekend");
+              setMode("agenda");
+            }}
           />
         )}
 
@@ -339,13 +313,23 @@ export function App() {
 
         {edition && (
           <section className="stories-container" aria-label="Upcoming events">
-            {!heroData && groupedEvents.length === 0 ? (
+            {filteredEvents.length === 0 ? (
               <div className="status-banner">
                 <span>{dict.emptyFilter}</span>
                 <button type="button" className="btn-secondary" onClick={resetFilters}>
                   {dict.clearFilters}
                 </button>
               </div>
+            ) : mode === "agenda" ? (
+              <AgendaView
+                events={filteredEvents}
+                editionDate={edition.date}
+                savedIds={savedIds}
+                locale={locale}
+                dict={dict}
+                onSelectEvent={handleSelectEvent}
+                onToggleSave={handleToggleSave}
+              />
             ) : (
               groupedEvents.map(
                 ({ categoryId, events }: { categoryId: CategoryId; events: EventItem[] }) => (
@@ -360,10 +344,6 @@ export function App() {
                     onSelectEvent={handleSelectEvent}
                     onMarkSeen={markSeen}
                     onToggleSave={handleToggleSave}
-                    onOpenInReels={(eventId) =>
-                      openReels({ deckMode: "all", startEventId: eventId })
-                    }
-                    onSwipeCategory={(cat) => openReels({ deckMode: "all", startCategory: cat })}
                   />
                 )
               )
@@ -380,32 +360,14 @@ export function App() {
             </div>
             <div className="footer-links">
               <span className="mono-meta">
-                {dict.shortcutsLabel}: <kbd>R</kbd> {dict.reels} · <kbd>A</kbd> {dict.archive} ·{" "}
-                <kbd>L</kbd> EN/PT · <kbd>T</kbd> Theme · <kbd>/</kbd> Search
+                {dict.shortcutsLabel}: <kbd>V</kbd> {dict.cardsView}/{dict.agendaView} ·{" "}
+                <kbd>A</kbd> {dict.archive} · <kbd>L</kbd> EN/PT · <kbd>T</kbd> Theme ·{" "}
+                <kbd>/</kbd> Search
               </span>
             </div>
           </div>
         </footer>
       </main>
-
-      {mode === "reels" && edition && (
-        <ReelsView
-          edition={edition}
-          previousEdition={previousEdition}
-          city={city}
-          initialDeckMode={reelsLaunch.deckMode}
-          startEventId={reelsLaunch.startEventId}
-          startCategory={reelsLaunch.startCategory}
-          savedIds={savedIds}
-          locale={locale}
-          dict={dict}
-          onMarkSeen={markSeen}
-          onToggleSave={handleToggleSave}
-          onSelectPreviousEdition={handleSelectEdition}
-          onShowToast={showToast}
-          onClose={() => setMode("brief")}
-        />
-      )}
 
       <EventDetailDrawer
         event={selectedEvent}
@@ -413,7 +375,6 @@ export function App() {
         locale={locale}
         dict={dict}
         onToggleSave={handleToggleSave}
-        onOpenInReels={(id) => openReels({ deckMode: "all", startEventId: id })}
         onShowToast={showToast}
         onClose={() => setSelectedEvent(null)}
       />

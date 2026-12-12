@@ -10,8 +10,8 @@ interface RadarHeroProps {
   dict: Dictionary;
   onSelectEvent: (ev: EventItem) => void;
   onToggleSave: (id: string) => void;
-  onStartReels: () => void;
-  onStartWeekendReels: () => void;
+  onOpenAgenda: () => void;
+  onFilterWeekend: () => void;
 }
 
 export function RadarHero({
@@ -22,8 +22,8 @@ export function RadarHero({
   dict,
   onSelectEvent,
   onToggleSave,
-  onStartReels,
-  onStartWeekendReels
+  onOpenAgenda,
+  onFilterWeekend
 }: RadarHeroProps) {
   const isSpotlightSaved = savedIds.has(spotlight.id);
 
@@ -148,11 +148,11 @@ export function RadarHero({
         </div>
 
         <div className="quick-radar-footer">
-          <button type="button" className="btn-primary" onClick={onStartReels}>
-            ▶ {dict.startReels}
+          <button type="button" className="btn-primary" onClick={onOpenAgenda}>
+            {dict.openAgendaCta}
           </button>
-          <button type="button" className="btn-secondary" onClick={onStartWeekendReels}>
-            {dict.tonightWeekendReels}
+          <button type="button" className="btn-secondary" onClick={onFilterWeekend}>
+            {dict.tonightWeekendCta}
           </button>
         </div>
       </aside>

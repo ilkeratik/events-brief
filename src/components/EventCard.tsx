@@ -12,7 +12,6 @@ interface EventCardProps {
   onSelectEvent: (ev: EventItem) => void;
   onMarkSeen: (id: string) => void;
   onToggleSave: (id: string) => void;
-  onOpenInReels: (id: string) => void;
 }
 
 export function EventCard({
@@ -23,8 +22,7 @@ export function EventCard({
   dict,
   onSelectEvent,
   onMarkSeen,
-  onToggleSave,
-  onOpenInReels
+  onToggleSave
 }: EventCardProps) {
   const catColor = CATEGORIES[event.category].color;
   const stamp = getDateStampParts(event.startAt, locale);
@@ -105,15 +103,6 @@ export function EventCard({
           </span>
 
           <div className="card-actions">
-            <button
-              type="button"
-              className="card-action-btn"
-              onClick={() => onOpenInReels(event.id)}
-              title={dict.openInReels}
-              aria-label={dict.openInReels}
-            >
-              ▶
-            </button>
             <button
               type="button"
               className={`card-action-btn ${isSaved ? "is-saved" : ""}`}
