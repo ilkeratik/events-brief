@@ -6,11 +6,13 @@ import {
   type CityFilter,
   type EventItem,
   type FilterCategory,
-  type TimeWindow
+  type TimeWindow,
+  type ViewMode
 } from "../types/events";
 import { matchesTimeWindow } from "../utils/format";
 
 interface FilterBarProps {
+  mode: ViewMode;
   events: EventItem[];
   editionDate: string;
   savedIds: Set<string>;
@@ -19,19 +21,20 @@ interface FilterBarProps {
   activeCategory: FilterCategory;
   freeOnly: boolean;
   searchQuery: string;
+  searchOpen: boolean;
   searchInputRef: RefObject<HTMLInputElement | null>;
   dict: Dictionary;
-  onSelectCity: (city: CityFilter) => void;
   onSelectTimeWindow: (window: TimeWindow) => void;
   onSelectCategory: (cat: FilterCategory) => void;
   onToggleFreeOnly: () => void;
   onSearchChange: (q: string) => void;
+  onCloseSearch: () => void;
 }
 
-const CITY_OPTIONS: CityFilter[] = ["all", "porto", "lisbon"];
 const TIME_OPTIONS: TimeWindow[] = ["all", "tonight", "tomorrow", "weekend", "week", "festivals"];
 
 export function FilterBar({
+  mode,
   events,
   editionDate,
   savedIds,
@@ -40,13 +43,14 @@ export function FilterBar({
   activeCategory,
   freeOnly,
   searchQuery,
+  searchOpen,
   searchInputRef,
   dict,
-  onSelectCity,
   onSelectTimeWindow,
   onSelectCategory,
   onToggleFreeOnly,
-  onSearchChange
+  onSearchChange,
+  onCloseSearch
 }: FilterBarProps) {
   const cityEvents = city === "all" ? events : events.filter((e) => e.city === city);
 
@@ -58,9 +62,11 @@ export function FilterBar({
     );
   }
 
-  const timeFiltered = cityEvents.filter((ev) =>
-    matchesTimeWindow(ev, timeWindow, editionDate)
-  );
+  const timeFiltered =
+    mode === "calendar"
+      ? cityEvents
+      : cityEvents.filter((ev) => matchesTimeWindow(ev, timeWindow, editionDate));
+
   const catCounts = new Map<string, number>();
   let savedCount = 0;
   let freeCount = 0;
@@ -70,46 +76,38 @@ export function FilterBar({
     if (ev.isFree) freeCount += 1;
   }
 
+  const showMobileSearch = searchOpen || searchQuery.trim().length > 0;
+
   return (
-    <section className="discovery-bar" aria-label="Quick discovery & navigation">
-      {/* Mobile Location Selector (always accessible on small screens) */}
-      <div className="mobile-location-row">
-        <div className="segmented-control" role="group" aria-label="Location selector">
-          {CITY_OPTIONS.map((c) => (
-            <button
-              key={c}
-              type="button"
-              className={`seg-btn ${city === c ? "is-active" : ""}`}
-              onClick={() => onSelectCity(c)}
-            >
-              {dict.cities[c]}
-            </button>
-          ))}
-        </div>
-      </div>
+    <section
+      className={`discovery-bar ${mode === "calendar" ? "discovery-bar--compact" : ""}`}
+      aria-label="Quick discovery & navigation"
+    >
+      {/* Mobile-only expandable Search (only shown when Search tab is tapped) */}
+      <div className={`discovery-row discovery-row--primary ${showMobileSearch ? "has-mobile-search" : ""}`}>
+        {mode !== "calendar" && (
+          <div className="pill-scroller" role="group" aria-label="Time window">
+            {TIME_OPTIONS.map((w) => {
+              const count = timeCounts.get(w) ?? 0;
+              return (
+                <button
+                  key={w}
+                  type="button"
+                  className={`filter-pill ${timeWindow === w ? "is-active" : ""} ${
+                    w === "tonight" ? "filter-pill--live" : ""
+                  }`}
+                  onClick={() => onSelectTimeWindow(w)}
+                >
+                  {w === "tonight" && <span className="live-dot" aria-hidden="true" />}
+                  <span>{dict.timeWindows[w]}</span>
+                  <span className="pill-count">{count}</span>
+                </button>
+              );
+            })}
+          </div>
+        )}
 
-      <div className="discovery-row">
-        <div className="pill-scroller" role="group" aria-label="Time window">
-          {TIME_OPTIONS.map((w) => {
-            const count = timeCounts.get(w) ?? 0;
-            return (
-              <button
-                key={w}
-                type="button"
-                className={`filter-pill ${timeWindow === w ? "is-active" : ""} ${
-                  w === "tonight" ? "filter-pill--live" : ""
-                }`}
-                onClick={() => onSelectTimeWindow(w)}
-              >
-                {w === "tonight" && <span className="live-dot" aria-hidden="true" />}
-                <span>{dict.timeWindows[w]}</span>
-                <span className="pill-count">{count}</span>
-              </button>
-            );
-          })}
-        </div>
-
-        <div className="search-wrap">
+        <div className={`search-wrap ${showMobileSearch ? "is-mobile-open" : ""}`}>
           <svg
             className="search-icon"
             width="14"
@@ -134,11 +132,14 @@ export function FilterBar({
             placeholder={dict.searchPlaceholder}
             aria-label={dict.searchPlaceholder}
           />
-          {searchQuery && (
+          {(searchQuery || searchOpen) && (
             <button
               type="button"
               className="search-clear"
-              onClick={() => onSearchChange("")}
+              onClick={() => {
+                onSearchChange("");
+                onCloseSearch();
+              }}
               aria-label="Clear search"
             >
               ×
@@ -198,7 +199,7 @@ export function FilterBar({
             type="button"
             role="tab"
             aria-selected={activeCategory === "saved"}
-            className={`filter-pill ${activeCategory === "saved" ? "is-active" : ""}`}
+            className={`filter-pill desktop-only-pill ${activeCategory === "saved" ? "is-active" : ""}`}
             onClick={() => onSelectCategory("saved")}
           >
             <span>★ {dict.filterSaved}</span>

@@ -50,6 +50,7 @@ export function App() {
   const [activeCategory, setActiveCategory] = useState<FilterCategory>("all");
   const [freeOnly, setFreeOnly] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
+  const [searchOpen, setSearchOpen] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
 
   const searchInputRef = useRef<HTMLInputElement>(null);
@@ -259,6 +260,7 @@ export function App() {
 
         {edition && (
           <FilterBar
+            mode={mode}
             events={edition.events}
             editionDate={edition.date}
             savedIds={savedIds}
@@ -267,9 +269,9 @@ export function App() {
             activeCategory={activeCategory}
             freeOnly={freeOnly}
             searchQuery={searchQuery}
+            searchOpen={searchOpen}
             searchInputRef={searchInputRef}
             dict={dict}
-            onSelectCity={setCity}
             onSelectTimeWindow={(w) => {
               setTimeWindow(w);
               if (mode === "calendar") setMode("explore");
@@ -277,6 +279,7 @@ export function App() {
             onSelectCategory={setActiveCategory}
             onToggleFreeOnly={() => setFreeOnly((prev) => !prev)}
             onSearchChange={setSearchQuery}
+            onCloseSearch={() => setSearchOpen(false)}
           />
         )}
 
@@ -370,14 +373,16 @@ export function App() {
         }}
         onSelectCalendar={() => {
           setMode("calendar");
+          setSearchOpen(false);
           window.scrollTo({ top: 0, behavior: "smooth" });
         }}
         onFocusSearch={() => {
           setMode("explore");
+          setSearchOpen(true);
           window.setTimeout(() => {
             searchInputRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
             searchInputRef.current?.focus();
-          }, 80);
+          }, 90);
         }}
         onSelectSaved={() => {
           setMode("explore");

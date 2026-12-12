@@ -60,6 +60,7 @@ export function Header({
           </button>
         </div>
 
+        {/* Desktop Location Selector */}
         <div className="header-center">
           <div className="segmented-control location-control" role="group" aria-label="Location selector">
             <button
@@ -90,6 +91,24 @@ export function Header({
         </div>
 
         <div className="header-right">
+          {/* Compact Mobile Location Pill (zero extra vertical rows!) */}
+          <label className="mobile-city-select-wrap" aria-label="Location selector">
+            <svg className="mobile-city-pin" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+            <select
+              className="mobile-city-select"
+              value={city}
+              onChange={(e) => onSelectCity(e.target.value as CityFilter)}
+            >
+              <option value="all">{dict.cities.all}</option>
+              <option value="porto">{dict.cities.porto}</option>
+              <option value="lisbon">{dict.cities.lisbon}</option>
+            </select>
+          </label>
+
+          {/* Desktop Explore | Calendar tabs */}
           <div className="segmented-control" role="tablist" aria-label="View mode">
             <button
               type="button"
