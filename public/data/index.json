@@ -1,0 +1,23 @@
+{
+  "siteTitle": "Events Brief",
+  "updatedAt": "2026-12-12T22:33:53.718Z",
+  "latestDate": "2026-12-12",
+  "issues": [
+    {
+      "date": "2026-12-12",
+      "edition": 1,
+      "leadTitle": "Worakls",
+      "eventCount": 65,
+      "portoCount": 37,
+      "lisbonCount": 28,
+      "categories": [
+        "concerts",
+        "arts",
+        "markets",
+        "festivals",
+        "talks",
+        "electronic"
+      ]
+    }
+  ]
+}
