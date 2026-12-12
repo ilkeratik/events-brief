@@ -8,19 +8,23 @@ import {
   type FilterCategory,
   type TimeWindow
 } from "../types/events";
+import { matchesTimeWindow } from "../utils/format";
 
 interface FilterBarProps {
   events: EventItem[];
+  editionDate: string;
   savedIds: Set<string>;
   city: CityFilter;
   timeWindow: TimeWindow;
   activeCategory: FilterCategory;
+  freeOnly: boolean;
   searchQuery: string;
   searchInputRef: RefObject<HTMLInputElement | null>;
   dict: Dictionary;
   onSelectCity: (city: CityFilter) => void;
   onSelectTimeWindow: (window: TimeWindow) => void;
   onSelectCategory: (cat: FilterCategory) => void;
+  onToggleFreeOnly: () => void;
   onSearchChange: (q: string) => void;
 }
 
@@ -29,101 +33,61 @@ const TIME_OPTIONS: TimeWindow[] = ["all", "tonight", "weekend", "week", "festiv
 
 export function FilterBar({
   events,
+  editionDate,
   savedIds,
   city,
   timeWindow,
   activeCategory,
+  freeOnly,
   searchQuery,
   searchInputRef,
   dict,
   onSelectCity,
   onSelectTimeWindow,
   onSelectCategory,
+  onToggleFreeOnly,
   onSearchChange
 }: FilterBarProps) {
-  const counts = new Map<string, number>();
+  const cityEvents = city === "all" ? events : events.filter((e) => e.city === city);
+
+  const timeCounts = new Map<TimeWindow, number>();
+  for (const w of TIME_OPTIONS) {
+    timeCounts.set(
+      w,
+      cityEvents.filter((ev) => matchesTimeWindow(ev, w, editionDate)).length
+    );
+  }
+
+  const timeFiltered = cityEvents.filter((ev) =>
+    matchesTimeWindow(ev, timeWindow, editionDate)
+  );
+  const catCounts = new Map<string, number>();
   let savedCount = 0;
-  for (const ev of events) {
-    if (city !== "all" && ev.city !== city) continue;
-    counts.set(ev.category, (counts.get(ev.category) ?? 0) + 1);
+  let freeCount = 0;
+  for (const ev of timeFiltered) {
+    catCounts.set(ev.category, (catCounts.get(ev.category) ?? 0) + 1);
     if (savedIds.has(ev.id)) savedCount += 1;
+    if (ev.isFree) freeCount += 1;
   }
 
   return (
-    <section className="filter-bar" aria-label="Event filters">
-      <div className="filter-row-top">
-        <div className="segmented-control" role="group" aria-label="City filter">
-          {CITY_OPTIONS.map((c) => (
-            <button
-              key={c}
-              type="button"
-              className={`seg-btn ${city === c ? "is-active" : ""}`}
-              onClick={() => onSelectCity(c)}
-            >
-              {dict.cities[c]}
-            </button>
-          ))}
-        </div>
-
-        <div className="segmented-control" role="group" aria-label="Time window filter">
-          {TIME_OPTIONS.map((w) => (
-            <button
-              key={w}
-              type="button"
-              className={`seg-btn ${timeWindow === w ? "is-active" : ""}`}
-              onClick={() => onSelectTimeWindow(w)}
-            >
-              {dict.timeWindows[w]}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      <div className="filter-row-bottom">
-        <div className="topic-pills" role="tablist" aria-label="Category filter">
-          <button
-            type="button"
-            role="tab"
-            aria-selected={activeCategory === "all"}
-            className={`topic-pill ${activeCategory === "all" ? "is-active" : ""}`}
-            onClick={() => onSelectCategory("all")}
-          >
-            <span>{dict.filterAll}</span>
-          </button>
-
-          {CATEGORY_ORDER.map((catId) => {
-            const count = counts.get(catId) ?? 0;
-            if (count === 0) return null;
+    <section className="discovery-bar" aria-label="Quick discovery & navigation">
+      <div className="discovery-row">
+        <div className="pill-scroller" role="group" aria-label="Time window">
+          {TIME_OPTIONS.map((w) => {
+            const count = timeCounts.get(w) ?? 0;
             return (
               <button
-                key={catId}
+                key={w}
                 type="button"
-                role="tab"
-                aria-selected={activeCategory === catId}
-                className={`topic-pill ${activeCategory === catId ? "is-active" : ""}`}
-                onClick={() => onSelectCategory(catId)}
+                className={`filter-pill ${timeWindow === w ? "is-active" : ""}`}
+                onClick={() => onSelectTimeWindow(w)}
               >
-                <span
-                  className="topic-pill-dot"
-                  style={{ background: CATEGORIES[catId].color }}
-                  aria-hidden="true"
-                />
-                <span>{dict.categories[catId].short}</span>
+                <span>{dict.timeWindows[w]}</span>
                 <span className="pill-count">{count}</span>
               </button>
             );
           })}
-
-          <button
-            type="button"
-            role="tab"
-            aria-selected={activeCategory === "saved"}
-            className={`topic-pill ${activeCategory === "saved" ? "is-active" : ""}`}
-            onClick={() => onSelectCategory("saved")}
-          >
-            <span>{dict.filterSaved}</span>
-            {savedCount > 0 && <span className="pill-count">{savedCount}</span>}
-          </button>
         </div>
 
         <div className="search-wrap">
@@ -161,6 +125,80 @@ export function FilterBar({
               ×
             </button>
           )}
+        </div>
+      </div>
+
+      <div className="discovery-row">
+        <div className="pill-scroller" role="tablist" aria-label="Categories">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeCategory === "all"}
+            className={`filter-pill ${activeCategory === "all" ? "is-active" : ""}`}
+            onClick={() => onSelectCategory("all")}
+          >
+            <span>{dict.filterAll}</span>
+            <span className="pill-count">{timeFiltered.length}</span>
+          </button>
+
+          {CATEGORY_ORDER.map((catId) => {
+            const count = catCounts.get(catId) ?? 0;
+            if (count === 0) return null;
+            return (
+              <button
+                key={catId}
+                type="button"
+                role="tab"
+                aria-selected={activeCategory === catId}
+                className={`filter-pill ${activeCategory === catId ? "is-active" : ""}`}
+                onClick={() => onSelectCategory(catId)}
+              >
+                <span
+                  className="topic-pill-dot"
+                  style={{ background: CATEGORIES[catId].color }}
+                  aria-hidden="true"
+                />
+                <span>{dict.categories[catId].short}</span>
+                <span className="pill-count">{count}</span>
+              </button>
+            );
+          })}
+
+          {freeCount > 0 && (
+            <button
+              type="button"
+              className={`filter-pill ${freeOnly ? "is-active" : ""}`}
+              onClick={onToggleFreeOnly}
+            >
+              <span>{dict.freeOnly}</span>
+              <span className="pill-count">{freeCount}</span>
+            </button>
+          )}
+
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeCategory === "saved"}
+            className={`filter-pill ${activeCategory === "saved" ? "is-active" : ""}`}
+            onClick={() => onSelectCategory("saved")}
+          >
+            <span>★ {dict.filterSaved}</span>
+            {savedCount > 0 && <span className="pill-count">{savedCount}</span>}
+          </button>
+
+          {/* Compact city pills for mobile where header center is hidden */}
+          <div className="mobile-only-cities" style={{ display: "none" }}>
+            {CITY_OPTIONS.map((c) => (
+              <button
+                key={c}
+                type="button"
+                className={`filter-pill ${city === c ? "is-active" : ""}`}
+                onClick={() => onSelectCity(c)}
+              >
+                {dict.cities[c]}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
     </section>

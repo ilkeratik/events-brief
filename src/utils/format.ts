@@ -29,6 +29,20 @@ export function formatShortDate(dateStr: string, locale: Locale): string {
   });
 }
 
+export function getDateStampParts(
+  startAt: string,
+  locale: Locale
+): { month: string; day: string } {
+  const d = new Date(startAt);
+  if (Number.isNaN(d.getTime())) return { month: "—", day: "—" };
+  const tag = toLocaleTag(locale);
+  const month = d
+    .toLocaleDateString(tag, { month: "short", timeZone: "Europe/Lisbon" })
+    .replace(".", "");
+  const day = d.toLocaleDateString(tag, { day: "2-digit", timeZone: "Europe/Lisbon" });
+  return { month, day };
+}
+
 export function formatEventSchedule(startAt: string, locale: Locale): string {
   if (!startAt) return "";
   const d = new Date(startAt);
@@ -42,7 +56,6 @@ export function formatEventSchedule(startAt: string, locale: Locale): string {
     timeZone: "Europe/Lisbon"
   });
 
-  // Check if time is meaningful (not 00:00 placeholder)
   const hours = d.toLocaleTimeString("en-GB", {
     hour: "2-digit",
     minute: "2-digit",
@@ -94,7 +107,6 @@ export function matchesTimeWindow(
     return diffDays === 0;
   }
   if (window === "weekend") {
-    // Current or upcoming Fri (5), Sat (6), Sun (0) within 6 days
     const dow = evDate.getUTCDay();
     const isWeekendDay = dow === 5 || dow === 6 || dow === 0;
     return isWeekendDay && diffDays >= 0 && diffDays <= 6;
@@ -103,6 +115,51 @@ export function matchesTimeWindow(
     return diffDays >= 0 && diffDays <= 7;
   }
   return true;
+}
+
+function toIcsTimestamp(iso: string): string {
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return "";
+  return d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z");
+}
+
+function escapeIcs(text: string): string {
+  return text.replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\n/g, "\\n");
+}
+
+export function downloadEventIcs(event: EventItem): void {
+  const start = toIcsTimestamp(event.startAt);
+  const endDate = event.endAt
+    ? new Date(event.endAt)
+    : new Date(new Date(event.startAt).getTime() + 2 * 3600 * 1000);
+  const end = toIcsTimestamp(endDate.toISOString());
+
+  const lines = [
+    "BEGIN:VCALENDAR",
+    "VERSION:2.0",
+    "PRODID:-//Events Brief//Porto & Lisbon//EN",
+    "BEGIN:VEVENT",
+    `UID:${event.id}@events-brief`,
+    `DTSTAMP:${toIcsTimestamp(new Date().toISOString())}`,
+    `DTSTART:${start}`,
+    `DTEND:${end}`,
+    `SUMMARY:${escapeIcs(event.title)}`,
+    `LOCATION:${escapeIcs(`${event.venue}, ${event.city === "porto" ? "Porto" : "Lisbon"}, Portugal`)}`,
+    `DESCRIPTION:${escapeIcs(`${event.summary}\n\n${event.url}`)}`,
+    `URL:${event.url}`,
+    "END:VEVENT",
+    "END:VCALENDAR"
+  ];
+
+  const blob = new Blob([lines.join("\r\n")], { type: "text/calendar;charset=utf-8" });
+  const href = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = href;
+  a.download = `${event.id}.ics`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(href);
 }
 
 export function pad2(n: number): string {

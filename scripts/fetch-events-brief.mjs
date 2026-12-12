@@ -174,8 +174,16 @@ async function main() {
 
   const combined = deduplicateEvents([...manualEvents, ...fresh]);
 
-  // Sort chronologically (nearest upcoming first), with featured/manual lifted in spotlight
-  combined.sort((a, b) => new Date(a.startAt).getTime() - new Date(b.startAt).getTime());
+  // Sort upcoming events (>= editionDate) first chronologically, then recent/ongoing items newest-first
+  const todayStartMs = new Date(`${date}T00:00:00Z`).getTime();
+  combined.sort((a, b) => {
+    const aMs = new Date(a.startAt).getTime();
+    const bMs = new Date(b.startAt).getTime();
+    const aUpcoming = aMs >= todayStartMs;
+    const bUpcoming = bMs >= todayStartMs;
+    if (aUpcoming !== bUpcoming) return aUpcoming ? -1 : 1;
+    return aUpcoming ? aMs - bMs : bMs - aMs;
+  });
 
   const leadId = pickLeadId(combined);
   const edition = {

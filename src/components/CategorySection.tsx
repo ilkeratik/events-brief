@@ -10,6 +10,7 @@ interface CategorySectionProps {
   savedIds: Set<string>;
   locale: Locale;
   dict: Dictionary;
+  onSelectEvent: (ev: EventItem) => void;
   onMarkSeen: (id: string) => void;
   onToggleSave: (id: string) => void;
   onOpenInReels: (id: string) => void;
@@ -23,6 +24,7 @@ export function CategorySection({
   savedIds,
   locale,
   dict,
+  onSelectEvent,
   onMarkSeen,
   onToggleSave,
   onOpenInReels,
@@ -32,6 +34,7 @@ export function CategorySection({
 
   return (
     <section
+      id={`section-${categoryId}`}
       className="topic-section"
       style={{ "--cat-color": catColor } as CSSProperties}
       aria-labelledby={`heading-${categoryId}`}
@@ -64,6 +67,7 @@ export function CategorySection({
             isSaved={savedIds.has(event.id)}
             locale={locale}
             dict={dict}
+            onSelectEvent={onSelectEvent}
             onMarkSeen={onMarkSeen}
             onToggleSave={onToggleSave}
             onOpenInReels={onOpenInReels}

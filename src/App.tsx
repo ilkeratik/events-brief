@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ArchiveDrawer } from "./components/ArchiveDrawer";
 import { CategorySection } from "./components/CategorySection";
-import { FeaturedEvent } from "./components/FeaturedEvent";
+import { EventDetailDrawer } from "./components/EventDetailDrawer";
 import { FilterBar } from "./components/FilterBar";
 import { Header } from "./components/Header";
-import { Masthead } from "./components/Masthead";
+import { RadarHero } from "./components/RadarHero";
 import { ReelsView } from "./components/ReelsView";
 import { SourcesModal } from "./components/SourcesModal";
 import { syncUrlParams, useEventsBrief } from "./hooks/useEventsBrief";
@@ -58,10 +58,12 @@ export function App() {
   });
   const [archiveOpen, setArchiveOpen] = useState(false);
   const [sourcesOpen, setSourcesOpen] = useState(false);
+  const [selectedEvent, setSelectedEvent] = useState<EventItem | null>(null);
 
   const [city, setCity] = useState<CityFilter>("all");
   const [timeWindow, setTimeWindow] = useState<TimeWindow>("all");
   const [activeCategory, setActiveCategory] = useState<FilterCategory>("all");
+  const [freeOnly, setFreeOnly] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [toast, setToast] = useState<string | null>(null);
 
@@ -82,7 +84,16 @@ export function App() {
     [toggleSave, showToast, dict.savedToast, dict.removedToast]
   );
 
+  const handleSelectEvent = useCallback(
+    (ev: EventItem) => {
+      markSeen(ev.id);
+      setSelectedEvent(ev);
+    },
+    [markSeen]
+  );
+
   const openReels = useCallback((opts: Partial<ReelsLaunchConfig> = {}) => {
+    setSelectedEvent(null);
     setReelsLaunch({
       deckMode: opts.deckMode ?? "all",
       startEventId: opts.startEventId ?? null,
@@ -95,7 +106,9 @@ export function App() {
     (date: string) => {
       setActiveCategory("all");
       setTimeWindow("all");
+      setFreeOnly(false);
       setSearchQuery("");
+      setSelectedEvent(null);
       loadEdition(date);
     },
     [loadEdition]
@@ -105,6 +118,7 @@ export function App() {
     setCity("all");
     setTimeWindow("all");
     setActiveCategory("all");
+    setFreeOnly(false);
     setSearchQuery("");
   }, []);
 
@@ -116,10 +130,10 @@ export function App() {
   useEffect(() => {
     document.body.classList.toggle(
       "scroll-locked",
-      mode === "reels" || archiveOpen || sourcesOpen
+      mode === "reels" || archiveOpen || sourcesOpen || selectedEvent !== null
     );
     return () => document.body.classList.remove("scroll-locked");
-  }, [mode, archiveOpen, sourcesOpen]);
+  }, [mode, archiveOpen, sourcesOpen, selectedEvent]);
 
   useEffect(() => {
     function handleKeyDown(e: KeyboardEvent) {
@@ -128,8 +142,9 @@ export function App() {
       );
 
       if (e.key === "Escape") {
-        if (archiveOpen) setArchiveOpen(false);
-        if (sourcesOpen) setSourcesOpen(false);
+        if (selectedEvent) setSelectedEvent(null);
+        else if (archiveOpen) setArchiveOpen(false);
+        else if (sourcesOpen) setSourcesOpen(false);
         return;
       }
       if (inInput || mode === "reels") return;
@@ -154,7 +169,7 @@ export function App() {
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [archiveOpen, sourcesOpen, mode, openReels, toggleTheme, toggleLocale]);
+  }, [archiveOpen, sourcesOpen, selectedEvent, mode, openReels, toggleTheme, toggleLocale]);
 
   const seenProgressPct = useMemo(() => {
     const list = edition?.events ?? [];
@@ -163,6 +178,14 @@ export function App() {
     return Math.round((count / list.length) * 100);
   }, [edition, seenIds]);
 
+  const { portoCount, lisbonCount } = useMemo(() => {
+    const list = edition?.events ?? [];
+    return {
+      portoCount: list.filter((e) => e.city === "porto").length,
+      lisbonCount: list.filter((e) => e.city === "lisbon").length
+    };
+  }, [edition]);
+
   const filteredEvents = useMemo(() => {
     if (!edition) return [];
     const q = searchQuery.trim().toLowerCase();
@@ -170,6 +193,7 @@ export function App() {
     return edition.events.filter((ev) => {
       if (city !== "all" && ev.city !== city) return false;
       if (!matchesTimeWindow(ev, timeWindow, edition.date)) return false;
+      if (freeOnly && !ev.isFree) return false;
       if (activeCategory === "saved" && !savedIds.has(ev.id)) return false;
       if (
         activeCategory !== "all" &&
@@ -185,26 +209,48 @@ export function App() {
       }
       return true;
     });
-  }, [edition, city, timeWindow, activeCategory, searchQuery, savedIds]);
+  }, [edition, city, timeWindow, freeOnly, activeCategory, searchQuery, savedIds]);
 
-  const spotlightEvent = useMemo(() => {
-    if (!edition || activeCategory !== "all" || timeWindow !== "all" || searchQuery.trim()) {
+  // Show the above-the-fold Hero Radar when browsing default view (all categories, no search)
+  const heroData = useMemo(() => {
+    if (
+      !edition ||
+      activeCategory !== "all" ||
+      timeWindow !== "all" ||
+      freeOnly ||
+      searchQuery.trim()
+    ) {
       return null;
     }
-    const lead = filteredEvents.find((e) => e.id === edition.leadId);
-    return lead ?? filteredEvents.find((e) => Boolean(e.image)) ?? filteredEvents[0] ?? null;
-  }, [edition, filteredEvents, activeCategory, timeWindow, searchQuery]);
+    if (filteredEvents.length === 0) return null;
+
+    const spotlight =
+      filteredEvents.find((e) => e.id === edition.leadId) ??
+      filteredEvents.find((e) => Boolean(e.image)) ??
+      filteredEvents[0];
+
+    const others = filteredEvents.filter((e) => e.id !== spotlight.id);
+    // Pick 4 diverse high-signal highlights (preferring events with images & balancing Porto/Lisbon)
+    const prioritized = [
+      ...others.filter((e) => Boolean(e.image)),
+      ...others.filter((e) => !e.image)
+    ];
+    const upNext = prioritized.slice(0, 4);
+    const heroIds = new Set([spotlight.id, ...upNext.map((e) => e.id)]);
+
+    return { spotlight, upNext, heroIds };
+  }, [edition, filteredEvents, activeCategory, timeWindow, freeOnly, searchQuery]);
 
   const groupedEvents = useMemo(() => {
-    const rest = spotlightEvent
-      ? filteredEvents.filter((e) => e.id !== spotlightEvent.id)
+    const rest = heroData
+      ? filteredEvents.filter((e) => !heroData.heroIds.has(e.id))
       : filteredEvents;
 
     return CATEGORY_ORDER.map((categoryId) => ({
       categoryId,
       events: rest.filter((e) => e.category === categoryId)
     })).filter((group) => group.events.length > 0);
-  }, [filteredEvents, spotlightEvent]);
+  }, [filteredEvents, heroData]);
 
   const previousEdition = useMemo(() => {
     const list = index?.issues ?? [];
@@ -228,9 +274,15 @@ export function App() {
         theme={theme}
         locale={locale}
         dict={dict}
+        city={city}
+        portoCount={portoCount}
+        lisbonCount={lisbonCount}
+        editionDate={edition?.date ?? null}
+        editionNumber={edition?.edition ?? null}
         archiveCount={index?.issues.length ?? 0}
         activeSourcesCount={activeSourcesCount}
         totalSourcesCount={edition?.sources.length ?? 0}
+        onSelectCity={setCity}
         onOpenArchive={() => setArchiveOpen(true)}
         onOpenSources={() => setSourcesOpen(true)}
         onChangeMode={(next) => (next === "reels" ? openReels() : setMode("brief"))}
@@ -239,32 +291,6 @@ export function App() {
       />
 
       <main className="container brief-main">
-        <Masthead
-          edition={edition}
-          locale={locale}
-          dict={dict}
-          filteredCount={filteredEvents.length}
-          onStartReels={() => openReels({ deckMode: "all" })}
-          onStartWeekendReels={() => openReels({ deckMode: "tonightWeekend" })}
-        />
-
-        {edition && (
-          <FilterBar
-            events={edition.events}
-            savedIds={savedIds}
-            city={city}
-            timeWindow={timeWindow}
-            activeCategory={activeCategory}
-            searchQuery={searchQuery}
-            searchInputRef={searchInputRef}
-            dict={dict}
-            onSelectCity={setCity}
-            onSelectTimeWindow={setTimeWindow}
-            onSelectCategory={setActiveCategory}
-            onSearchChange={setSearchQuery}
-          />
-        )}
-
         {loading && (
           <div className="status-banner" role="status">
             {dict.loadingEdition}
@@ -277,21 +303,43 @@ export function App() {
           </div>
         )}
 
-        {spotlightEvent && (
-          <FeaturedEvent
-            event={spotlightEvent}
-            isSaved={savedIds.has(spotlightEvent.id)}
+        {heroData && (
+          <RadarHero
+            spotlight={heroData.spotlight}
+            upNext={heroData.upNext}
+            savedIds={savedIds}
             locale={locale}
             dict={dict}
-            onMarkSeen={markSeen}
+            onSelectEvent={handleSelectEvent}
             onToggleSave={handleToggleSave}
-            onOpenInReels={(id) => openReels({ deckMode: "all", startEventId: id })}
+            onStartReels={() => openReels({ deckMode: "all" })}
+            onStartWeekendReels={() => openReels({ deckMode: "tonightWeekend" })}
+          />
+        )}
+
+        {edition && (
+          <FilterBar
+            events={edition.events}
+            editionDate={edition.date}
+            savedIds={savedIds}
+            city={city}
+            timeWindow={timeWindow}
+            activeCategory={activeCategory}
+            freeOnly={freeOnly}
+            searchQuery={searchQuery}
+            searchInputRef={searchInputRef}
+            dict={dict}
+            onSelectCity={setCity}
+            onSelectTimeWindow={setTimeWindow}
+            onSelectCategory={setActiveCategory}
+            onToggleFreeOnly={() => setFreeOnly((prev) => !prev)}
+            onSearchChange={setSearchQuery}
           />
         )}
 
         {edition && (
           <section className="stories-container" aria-label="Upcoming events">
-            {!spotlightEvent && groupedEvents.length === 0 ? (
+            {!heroData && groupedEvents.length === 0 ? (
               <div className="status-banner">
                 <span>{dict.emptyFilter}</span>
                 <button type="button" className="btn-secondary" onClick={resetFilters}>
@@ -309,6 +357,7 @@ export function App() {
                     savedIds={savedIds}
                     locale={locale}
                     dict={dict}
+                    onSelectEvent={handleSelectEvent}
                     onMarkSeen={markSeen}
                     onToggleSave={handleToggleSave}
                     onOpenInReels={(eventId) =>
@@ -357,6 +406,17 @@ export function App() {
           onClose={() => setMode("brief")}
         />
       )}
+
+      <EventDetailDrawer
+        event={selectedEvent}
+        isSaved={selectedEvent ? savedIds.has(selectedEvent.id) : false}
+        locale={locale}
+        dict={dict}
+        onToggleSave={handleToggleSave}
+        onOpenInReels={(id) => openReels({ deckMode: "all", startEventId: id })}
+        onShowToast={showToast}
+        onClose={() => setSelectedEvent(null)}
+      />
 
       <ArchiveDrawer
         isOpen={archiveOpen}

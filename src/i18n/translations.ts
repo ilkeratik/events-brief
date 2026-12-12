@@ -63,6 +63,15 @@ export interface Dictionary {
   reelsNextBeat: string;
   reelsShare: string;
   alsoOn: string;
+  quickRadarTitle: string;
+  freeOnly: string;
+  addToCalendar: string;
+  calendarToast: string;
+  quickViewTitle: string;
+  detailWhen: string;
+  detailWhere: string;
+  detailSource: string;
+  detailPrice: string;
 }
 
 const EN: Dictionary = {
@@ -150,7 +159,16 @@ const EN: Dictionary = {
   reelsAutoOff: "Auto",
   reelsNextBeat: "Next beat",
   reelsShare: "Share",
-  alsoOn: "Also on"
+  alsoOn: "Also on",
+  quickRadarTitle: "Don't Miss · Up Next",
+  freeOnly: "Free",
+  addToCalendar: "Add to Calendar",
+  calendarToast: "Calendar file (.ics) downloaded",
+  quickViewTitle: "Event Details",
+  detailWhen: "When",
+  detailWhere: "Venue",
+  detailSource: "Source",
+  detailPrice: "Admission"
 };
 
 const PT: Dictionary = {
@@ -238,7 +256,16 @@ const PT: Dictionary = {
   reelsAutoOff: "Auto",
   reelsNextBeat: "Próxima secção",
   reelsShare: "Partilhar",
-  alsoOn: "Também em"
+  alsoOn: "Também em",
+  quickRadarTitle: "Não Perder · A Seguir",
+  freeOnly: "Gratuito",
+  addToCalendar: "Adicionar ao Calendário",
+  calendarToast: "Ficheiro de calendário (.ics) transferido",
+  quickViewTitle: "Detalhes do Evento",
+  detailWhen: "Quando",
+  detailWhere: "Local",
+  detailSource: "Fonte",
+  detailPrice: "Entrada"
 };
 
 export const DICTIONARIES: Record<Locale, Dictionary> = { en: EN, pt: PT };

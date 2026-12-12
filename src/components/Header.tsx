@@ -1,15 +1,22 @@
 import type { Theme } from "../hooks/useTheme";
 import type { Dictionary } from "../i18n/translations";
-import type { Locale, ViewMode } from "../types/events";
+import type { CityFilter, Locale, ViewMode } from "../types/events";
+import { formatShortDate } from "../utils/format";
 
 interface HeaderProps {
   mode: ViewMode;
   theme: Theme;
   locale: Locale;
   dict: Dictionary;
+  city: CityFilter;
+  portoCount: number;
+  lisbonCount: number;
+  editionDate: string | null;
+  editionNumber: number | null;
   archiveCount: number;
   activeSourcesCount: number;
   totalSourcesCount: number;
+  onSelectCity: (city: CityFilter) => void;
   onOpenArchive: () => void;
   onOpenSources: () => void;
   onChangeMode: (mode: ViewMode) => void;
@@ -22,9 +29,15 @@ export function Header({
   theme,
   locale,
   dict,
+  city,
+  portoCount,
+  lisbonCount,
+  editionDate,
+  editionNumber,
   archiveCount,
   activeSourcesCount,
   totalSourcesCount,
+  onSelectCity,
   onOpenArchive,
   onOpenSources,
   onChangeMode,
@@ -33,24 +46,88 @@ export function Header({
 }: HeaderProps) {
   return (
     <header className="site-header">
+      <div className="azulejo-trim" aria-hidden="true" />
       <div className="container header-inner">
-        <div className="header-left">
+        <div className="header-brand-group">
           <button
             type="button"
-            className="btn-ghost"
-            onClick={onOpenArchive}
-            aria-label={dict.archive}
-            title={`${dict.archive} (A)`}
+            className="brand-mark"
+            onClick={() => {
+              onChangeMode("brief");
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            }}
           >
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <rect x="3" y="4" width="18" height="4" rx="1" />
-              <path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8" />
-              <path d="M10 12h4" />
-            </svg>
-            <span>{dict.archive}</span>
-            <span className="pill-count">{archiveCount}</span>
+            <span className="brand-tile" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="3" />
+                <path d="M12 3v18M3 12h18" />
+                <circle cx="12" cy="12" r="3.2" fill="currentColor" stroke="none" />
+              </svg>
+            </span>
+            <span className="brand-text">
+              <span className="brand-name">{dict.siteTitle}</span>
+              <span className="brand-edition">
+                {editionDate
+                  ? `${dict.editionPrefix} #${editionNumber ?? 1} · ${formatShortDate(editionDate, locale)}`
+                  : dict.siteTagline}
+              </span>
+            </span>
           </button>
+        </div>
 
+        <div className="header-center">
+          <div className="segmented-control" role="group" aria-label="City switcher">
+            <button
+              type="button"
+              className={`seg-btn ${city === "all" ? "is-active" : ""}`}
+              onClick={() => onSelectCity("all")}
+            >
+              <span>{dict.cities.all}</span>
+              <span className="seg-count">{portoCount + lisbonCount}</span>
+            </button>
+            <button
+              type="button"
+              className={`seg-btn ${city === "porto" ? "is-active" : ""}`}
+              onClick={() => onSelectCity("porto")}
+            >
+              <span>{dict.cities.porto}</span>
+              <span className="seg-count">{portoCount}</span>
+            </button>
+            <button
+              type="button"
+              className={`seg-btn ${city === "lisbon" ? "is-active" : ""}`}
+              onClick={() => onSelectCity("lisbon")}
+            >
+              <span>{dict.cities.lisbon}</span>
+              <span className="seg-count">{lisbonCount}</span>
+            </button>
+          </div>
+
+          <div className="segmented-control" role="tablist" aria-label="View mode">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={mode === "brief"}
+              className={`seg-btn ${mode === "brief" ? "is-active" : ""}`}
+              onClick={() => onChangeMode("brief")}
+            >
+              <span>{dict.brief}</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={mode === "reels"}
+              className={`seg-btn ${mode === "reels" ? "is-active" : ""}`}
+              onClick={() => onChangeMode("reels")}
+              title={`${dict.reels} (R)`}
+            >
+              <span>{dict.reels}</span>
+              <span className="kbd-hint">R</span>
+            </button>
+          </div>
+        </div>
+
+        <div className="header-right">
           <button
             type="button"
             className="btn-ghost"
@@ -58,7 +135,7 @@ export function Header({
             aria-label={dict.sources}
             title={dict.sourcesTitle}
           >
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <circle cx="12" cy="12" r="2" />
               <path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14" />
             </svg>
@@ -67,47 +144,30 @@ export function Header({
               {activeSourcesCount}/{totalSourcesCount}
             </span>
           </button>
-        </div>
 
-        <nav className="view-switcher" role="tablist" aria-label="View mode">
           <button
             type="button"
-            role="tab"
-            className={`view-tab ${mode === "brief" ? "is-active" : ""}`}
-            aria-selected={mode === "brief"}
-            onClick={() => onChangeMode("brief")}
+            className="btn-ghost"
+            onClick={onOpenArchive}
+            aria-label={dict.archive}
+            title={`${dict.archive} (A)`}
           >
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="M4 6h16M4 12h16M4 18h10" />
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="4" rx="1" />
+              <path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8" />
+              <path d="M10 12h4" />
             </svg>
-            <span>{dict.brief}</span>
+            <span className="pill-count">{archiveCount}</span>
           </button>
-          <button
-            type="button"
-            role="tab"
-            className={`view-tab ${mode === "reels" ? "is-active" : ""}`}
-            aria-selected={mode === "reels"}
-            onClick={() => onChangeMode("reels")}
-            title={`${dict.reels} (R)`}
-          >
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <rect x="6" y="3" width="12" height="18" rx="2.5" />
-              <path d="M10 9l5 3-5 3V9z" />
-            </svg>
-            <span>{dict.reels}</span>
-            <span className="kbd-hint">R</span>
-          </button>
-        </nav>
 
-        <div className="header-right">
           <button
             type="button"
             className="lang-pill"
             onClick={onToggleLocale}
             aria-label={dict.langToggle}
-            title={dict.langToggle}
+            title={`${dict.langToggle} (L)`}
           >
-            {locale === "en" ? "EN / PT" : "PT / EN"}
+            {locale === "en" ? "EN" : "PT"}
           </button>
 
           <button
@@ -118,12 +178,12 @@ export function Header({
             title={`${dict.themeToggle} (T)`}
           >
             {theme === "dark" ? (
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <circle cx="12" cy="12" r="4" />
                 <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
               </svg>
             ) : (
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
               </svg>
             )}
