@@ -58,3 +58,7 @@ node scripts/add-event.mjs \
 
 - **Brief View**: `R` Reels · `A` Archive · `L` Switch EN/PT · `T` Dark/Light Theme · `/` Focus Search
 - **Reels View**: `↓` / `J` / `Space` Next · `↑` / `K` Previous · `N` Next Beat · `S` Save · `O` / `Enter` Open Tickets · `Esc` Return to Brief
+
+---
+
+Built by [İlker Atik](https://ilkeratik.com).
